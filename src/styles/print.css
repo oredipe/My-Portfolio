@@ -1,0 +1,27 @@
+/* Resume and portfolio print rules */
+@media print {
+  @page { size: A4; margin: 10mm 12mm; }
+  body { background: #fff; font-size: 9pt; }
+  .masthead, .footer, .no-print, .skip { display: none !important; }
+  .page { animation: none; min-height: 0; }
+  .wrap { max-width: none; padding: 0; }
+  .resume { border: 0; padding: 0; border-radius: 0; max-width: none; font-size: 8.8pt; line-height: 1.32; }
+  .r-head { padding-bottom: 8pt; }
+  .r-name { font-size: 19pt; }
+  .r-role { font-size: 11pt; margin-top: 2pt; }
+  .r-contact { font-size: 8.3pt; gap: 0; }
+  .r-summary { font-size: 9.6pt; line-height: 1.38; }
+  .r-sec { margin-top: 9pt; }
+  .r-job { padding: 4pt 0; break-inside: avoid; }
+  .r-place { font-size: 8.3pt; }
+  .r-job ul { margin-top: 2pt; gap: 1pt; }
+  .r-pairs { gap: 1pt; }
+  .r-h { font-size: 9pt; margin-bottom: 3pt; }
+  .r-h-gap { margin-top: 8pt; }
+  .r-cols { gap: 20pt; }
+  a { text-decoration: none; color: inherit; }
+}
+@media print { .art, .switcher { display: none !important; } }
+@media print { .type-hero { display: none; } }
+@media print { .r-seal { width: 46pt; height: 46pt; } }
+@media print { .rv, .rv.in { opacity: 1 !important; transform: none !important; transition: none !important; } }

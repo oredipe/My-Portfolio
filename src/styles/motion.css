@@ -1,0 +1,13 @@
+/* Page transition: one quiet fade when the route changes */
+.page { animation: page-in var(--duration) var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Gentle scroll reveal, added by script so content is always visible without it */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease); transition-delay: calc(var(--rv, 0) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .project-card:is(:hover,:focus-visible) img { transform: none; }
+}

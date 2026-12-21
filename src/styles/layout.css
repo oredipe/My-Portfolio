@@ -1,0 +1,12 @@
+.wrap, .container {
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.stack-section { margin-block: var(--section-space); }
+.divider { border: 0; border-top: 1px solid var(--border); margin: 0; }
