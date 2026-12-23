@@ -20,7 +20,7 @@ export default function Layout() {
   // Gentle reveal as blocks scroll into view. Runs per page; skipped when people prefer less motion.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const sel = '.la-item, .kw-list > li, .w1 > li, .w2-list li, .w3 > li, .w4 > li, .row-list li, .card-grid li, .gallery-item, .figure, .principle, .quotes .quote, .r-job, .next, .about-photo, .timeline li'
+    const sel = '.folio-reveal, .la-item, .kw-list > li, .w1 > li, .w2-list li, .w3 > li, .w4 > li, .row-list li, .card-grid li, .gallery-item, .figure, .principle, .quotes .quote, .r-job, .next, .about-photo, .timeline li'
     const els = [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92)
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
@@ -39,10 +39,18 @@ export default function Layout() {
     return () => io.disconnect()
   }, [pathname])
 
+  const portfolio = pathname === '/' && !import.meta.env.VITE_HASH_ROUTER
   return (
-    <div className="site">
+    <div className={portfolio ? 'site folio' : 'site'}>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="masthead">
+      <header className="masthead" onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          event.currentTarget.querySelector('.menu-btn').focus()
+        }
+      }} onBlur={event => {
+        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}>
         <div className="wrap masthead-row">
           <Link to="/" className="wordmark" aria-label="Orelan, Olanrewaju Oredipe's portfolio, home">
             <Logo />
@@ -68,11 +76,18 @@ export default function Layout() {
       <footer className="footer">
         <ArtCluster className="art-footer" variant="a" />
         <div className="wrap footer-row">
-          <p className="footer-lead">
+          {portfolio ? (
+            <div className="folio-close">
+              <h2 className="type-h1">Have something <em>meaningful</em> to build?</h2>
+              <p className="type-large">I'm open to senior product design opportunities and meaningful collaborations.</p>
+              <Link className="btn" to="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
+            </div>
+          ) : <p className="footer-lead">
             Hiring a product designer, or have a product that needs one?{' '}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </p>
+          </p>}
           <ul className="footer-links">
+            {portfolio && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
             <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
             <li><Link to="/resume">Resume</Link></li>
             <li><Link to="/contact">Contact</Link></li>

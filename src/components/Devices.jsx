@@ -12,7 +12,7 @@ const devices = {
   'sociall-ai': { tone: 'plum', laptop: 'mock/sociall-web', phones: ['mock/sociall-1'] },
 }
 
-export default function Devices({ slug, fallback }) {
+export default function Devices({ slug, fallback, phoneScreen }) {
   const d = devices[slug]
   if (!d) return <Shot k={fallback} alt="" />
   const kind = d.laptop && d.phones ? 'combo' : d.laptop ? 'laptop-only' : 'phones-only'
@@ -25,7 +25,9 @@ export default function Devices({ slug, fallback }) {
         </div>
       )}
       {d.phones && d.phones.map((k, i) => (
-        <div key={k} className={`dev-phone dev-phone-${i}`}><Shot k={k} alt="" /></div>
+        <div key={k} className={`dev-phone dev-phone-${i}`}>
+          {i === 0 && phoneScreen ? phoneScreen : <Shot k={k} alt="" />}
+        </div>
       ))}
     </div>
   )

@@ -1,3 +1,4 @@
+import PortfolioHome from './PortfolioHome.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { caseStudies, gallery } from '../data/caseStudies.js'
@@ -9,8 +10,7 @@ import { HeroTypeC, HeroTypeCTop, HeroTypeD, HeroTypeE } from '../components/Her
 import HeroOrbit from '../components/HeroOrbit.jsx'
 import { useTitle } from '../useTitle.js'
 
-// Which hero the live site uses. The preview build shows a switcher so the two options
-// can be compared; once one is picked, set it here.
+// The hash preview build keeps the original hero and project layout switcher.
 const DEFAULT_HERO = 'r'
 const SHOW_SWITCHER = Boolean(import.meta.env.VITE_HASH_ROUTER)
 
@@ -73,13 +73,13 @@ function HeroText({ h = 0 }) {
   )
 }
 
-function Clients() {
+function Clients({ logosOnly = false }) {
   return (
     <div className="wrap">
       <div className="clients">
-        <p className="clients-label">Teams I've designed for</p>
+        <p className="clients-label">Teams I've designed for{logosOnly && '.'}</p>
         <ul className="clients-list">
-          {clients.map((c) => (
+          {clients.filter(c => !logosOnly || c.logo).map((c) => (
             <li key={c.name} className={c.logo ? `client client-${c.size || 'std'}` : 'client client-text'}>
               {c.logo ? (
                 <>
@@ -316,6 +316,7 @@ function Switcher({ hero, list, set }) {
 export default function Home() {
   useTitle()
   const [params, setParams] = useSearchParams()
+  if (!SHOW_SWITCHER) return <PortfolioHome><Clients logosOnly /></PortfolioHome>
   const hero = SHOW_SWITCHER && ['b', 'c', 'c2', 'd', 'e', 'r'].includes(params.get('hero')) ? params.get('hero') : DEFAULT_HERO
   const list = SHOW_SWITCHER && ['a', '1', '2', '3', '4'].includes(params.get('list')) ? params.get('list') : '1'
   const Work = { a: ListA, 1: ListW1, 2: ListW2, 3: ListW3, 4: ListW4 }[list]

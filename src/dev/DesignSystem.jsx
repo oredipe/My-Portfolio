@@ -1,3 +1,4 @@
+import Ribbon from '../brand/Ribbon.jsx'
 import { useState } from 'react'
 import Logo from '../components/Logo.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
@@ -120,11 +121,7 @@ export default function DesignSystem() {
               <h1 className="type-display">Electric <em>Violet</em></h1>
               <p className="type-large">A visual language for Olanrewaju Oredipe’s portfolio.</p>
             </div>
-            <svg className="spec-ribbon" viewBox="-210 -154 420 308" aria-hidden="true">
-              {Array.from({length: 61}, (_,i) =>
-                <ellipse key={i} cx={i * 3 - 90} cy="0" rx="60" ry="118"
-                  transform={`rotate(-23) rotate(${i*3} ${i*3-90} 0)`} />)}
-            </svg>
+            <Ribbon className="spec-ribbon" />
           </div>
           <nav aria-label="Design system sections">
             {sections.map((s,i) => <a key={s} href={'#'+s.toLowerCase()}><span>0{i+1}</span>{s}</a>)}
