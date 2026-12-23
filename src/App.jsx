@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
@@ -8,6 +8,8 @@ import About from './pages/About.jsx'
 import Resume from './pages/Resume.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
+
+const Pilot = import.meta.env.DEV && lazy(() => import('./dev/OneHealthPilot.jsx'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,6 +27,9 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="projects" element={<Projects />} />
+          {import.meta.env.DEV && (
+            <Route path="projects/onehealthng/pilot" element={<Suspense fallback={null}><Pilot /></Suspense>} />
+          )}
           <Route path="projects/:slug" element={<CaseStudy />} />
           <Route path="about" element={<About />} />
           <Route path="resume" element={<Resume />} />
