@@ -1,0 +1,95 @@
+.brief-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  padding-block: clamp(44px, 5vw, 84px);
+}
+.brief-title h1 { font-size: clamp(3rem, 6.7vw, 7rem); }
+.brief-title .story-deck { max-width: 21ch; }
+.brief-title .story-intro { max-width: 39ch; }
+.brief-opening .stage { background: transparent; }
+.brief-qshelter > header { background: #e6edfb; }
+.brief-qshelter .stage-blue { --lw: 80cqi; aspect-ratio: 1.42; }
+/* Give the complete listing white margins inside the wider laptop display. */
+.brief-qshelter .dev-screen .shot { padding-inline: 14%; background: white; }
+.brief-naijafxrates .brief-title { grid-area: 1 / 2; }
+.brief-naijafxrates .stage-amber { --pw: 34cqi; gap: 7cqi; aspect-ratio: 1.22; }
+/* The phone viewport ends between the complete rates table and the chart.
+   The full-height board follows in the markets chapter. */
+.brief-naijafxrates .dev-phone .shot {
+  aspect-ratio: 400 / 730;
+  object-fit: cover;
+  object-position: top;
+}
+.brief-zygomed > header { background: #e3f2f6; }
+.brief-zygomed .brief-opening {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 12px;
+}
+.brief-zygomed .brief-title {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6vw;
+  align-items: end;
+}
+.brief-zygomed .story-intro { grid-column: 2; grid-row: 1 / 4; }
+.brief-zygomed .story-deck { font-size: clamp(2rem, 2.7vw, 3rem); max-width: none; }
+.brief-zygomed .folio-images { width: min(100%, 960px); margin-inline: auto; }
+.brief-zygomed .stage-sky {
+  --lw: 55cqi;
+  --pw: 18cqi;
+  aspect-ratio: 1.8;
+  gap: 10cqi;
+  justify-content: center;
+}
+.brief-zygomed .stage-sky .dev-laptop { margin: 0; }
+.brief-zygomed .stage-sky .dev-phone { position: relative; right: auto; bottom: auto; }
+.brief-sociall-ai .stage-plum { background: var(--lavender); --lw: 74cqi; }
+.brief .pilot-body { --section-space: clamp(40px, 4.5vw, 72px); }
+.brief-credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  margin-top: 32px;
+  border-top: var(--pilot-line);
+  padding-top: 20px;
+  gap: 24px;
+}
+.brief .brief-credit h3 { font-size: 1.0625rem; line-height: 1.4; margin: 0; text-wrap: balance; }
+.brief .brief-credit p { font: 400 1rem/1.55 var(--sans); color: var(--secondary); }
+.brief-boards { display: grid; gap: 36px; margin-top: 36px; }
+.brief-boards .story-figure { min-width: 0; margin-inline: auto; width: 100%; }
+.brief-boards [data-screen="dashboard"], .brief-boards [data-screen="calculator"],
+.brief-boards [data-screen="property"], .brief-boards [data-screen="app"] { max-width: 680px; }
+.brief-naijafxrates [data-screen="mobile"] { max-width: 480px; }
+.brief-zygomed #discovery .brief-boards { grid-template-columns: 37fr 63fr; align-items: center; }
+.brief-quote {
+  padding: clamp(24px, 4vw, 60px);
+  margin-top: 32px;
+  border-radius: var(--radius-card);
+  background: var(--lavender);
+}
+.brief-quote p, .brief .brief-reflection p {
+  font: 400 clamp(1.875rem, 2.8vw, 3rem)/1.15 var(--expressive);
+  text-wrap: pretty;
+}
+.brief-quote footer { margin-top: 20px; font-weight: 550; }
+.brief-reflection h3 { color: var(--accent); }
+.brief .pilot-next { background: var(--lavender); padding: clamp(24px, 4vw, 60px); border-radius: var(--radius-card); }
+.brief .pilot-next h2 { margin-bottom: 0; }
+.brief .pilot-next:hover h2 { color: var(--accent); }
+@media (max-width: 1023px) {
+  .brief-opening { grid-template-columns: minmax(0, 1fr); }
+  .brief-naijafxrates .brief-title { grid-area: auto; }
+  .brief-title h1 { font-size: min(12vw, 5rem); }
+  .brief-zygomed .brief-title { display: block; }
+  .brief .folio-images { max-width: 580px; margin-inline: auto; width: 100%; }
+  .brief-title .story-intro { max-width: 52ch; }
+}
+@media (max-width: 719px) {
+  .brief-credit { grid-template-columns: 1fr; gap: 10px; }
+  .brief-zygomed #discovery .brief-boards { grid-template-columns: minmax(0,1fr); }
+  .brief-zygomed [data-screen="landing"] { max-width: 245px; }
+  .brief .pilot-next h2 { font-size: min(8vw, 2.25rem); }
+}

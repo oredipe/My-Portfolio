@@ -9,7 +9,7 @@ import '../styles/portfolio.css'
 import './pilot.css'
 import './stories.css'
 
-function Contents({ chapters }) {
+export function Contents({ chapters }) {
   const [active, setActive] = useState(chapters[0])
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
@@ -69,7 +69,7 @@ function Contents({ chapters }) {
   )
 }
 
-function Illustration({ slug, image }) {
+export function Illustration({ slug, image }) {
   const [name, alt, caption] = image
   const modal = useRef(null)
   const frame = useRef(null)
