@@ -13,6 +13,8 @@ const Pilot = import.meta.env.DEV && lazy(() => import('./dev/OneHealthPilot.jsx
 
 const CashaPilot = import.meta.env.DEV && lazy(() => import('./dev/CashaPilot.jsx'))
 
+const Story = import.meta.env.DEV && lazy(() => import('./dev/ProjectStory.jsx'))
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -35,6 +37,11 @@ export default function App() {
           {import.meta.env.DEV && (
             <Route path="projects/casha-business/pilot" element={<Suspense fallback={null}><CashaPilot /></Suspense>} />
           )}
+          {import.meta.env.DEV && ['reelcruit', 'iwello'].map(slug => (
+            <Route key={slug} path={`projects/${slug}/pilot`} element={
+              <Suspense fallback={null}><Story key={slug} slug={slug} /></Suspense>
+            } />
+          ))}
           <Route path="projects/:slug" element={<CaseStudy />} />
           <Route path="about" element={<About />} />
           <Route path="resume" element={<Resume />} />
