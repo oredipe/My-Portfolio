@@ -697,6 +697,9 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 /* resume header */
 .r-id { display: flex; align-items: center; gap: 16px; }
 .r-seal { flex: none; }
+@media screen and (max-width: 360px) {
+  .r-id { flex-direction: column; align-items: flex-start; }
+}
 
 @media (max-width: 720px) { .logo-lockup { font-size: 22px; } .logo-owl { width: 30px; height: 30px; } }
 /* Printing never scrolls, so scroll-revealed blocks must always show on paper */
@@ -812,3 +815,13 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 
 #main:focus { outline-offset: -3px; }
 #cs-title, #mw-title, #yby-title { scroll-margin-top: 88px; }
+
+.r-job-head h4 { margin: 0; font: inherit; font-weight: 650; }
+.r-job-head h4 span { font-weight: 400; }
+@media screen {
+  .r-job { padding-block: 22px; }
+  .r-job ul { gap: 9px; margin-top: 12px; }
+  .r-job li { padding-left: 18px; text-wrap: pretty; }
+  .r-job-head { row-gap: 4px; }
+  .r-contact { overflow-wrap: anywhere; }
+}

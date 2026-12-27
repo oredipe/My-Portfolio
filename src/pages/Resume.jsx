@@ -1,3 +1,4 @@
+import { siteLabel } from '../site.js'
 import { profile, resume } from '../data/profile.js'
 import { useTitle } from '../useTitle.js'
 import { Seal } from '../brand/Owl.jsx'
@@ -29,7 +30,7 @@ export default function Resume() {
             <li>{profile.location}</li>
             <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
             <li>{profile.phone}, {profile.phone2}</li>
-            <li><a href={profile.site}>orelan.xyz</a></li>
+            <li><a href={profile.site}>{siteLabel}</a></li>
             <li><a href={profile.linkedin}>linkedin.com/in/olanrewaju-oredipe</a></li>
           </ul>
         </header>
@@ -44,7 +45,7 @@ export default function Resume() {
           {resume.experience.map((e) => (
             <div className="r-job" key={e.role + e.company}>
               <div className="r-job-head">
-                <p><strong>{e.role}</strong>, {e.company}</p>
+                <h4>{e.role}, <span>{e.company}</span></h4>
                 <p className="r-dates">{e.dates.map(date => <span key={date} style={{ display: 'block' }}>{date}</span>)}</p>
               </div>
               <p className="r-place">{e.place}</p>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { profile } from '../data/profile.js'
+import { profile } from '../data/contact.js'
 import { useTitle } from '../useTitle.js'
 import { ArtCluster } from '../components/Art.jsx'
 import { PDF } from '../data/downloads.js'

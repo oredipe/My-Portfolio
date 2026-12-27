@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { profile } from '../data/profile.js'
+import { profile } from '../data/contact.js'
 import { ArtCluster } from './Art.jsx'
 import Logo from './Logo.jsx'
 import { Seal } from '../brand/Owl.jsx'
@@ -11,6 +11,22 @@ const nav = [
   ['/resume', 'Resume'],
   ['/contact', 'Contact'],
 ]
+
+// Cycle through the native dialog controls and the keyboard-scrollable image region.
+function cycleImageFocus(event) {
+  if (event.key !== 'Tab' || event.defaultPrevented) return
+  const dialog = event.target.closest('dialog[open]')
+  if (!dialog) return
+  const stops = Array.from(dialog.querySelectorAll('button:enabled, a[href], [tabindex="0"]'))
+    .filter(element => element.getClientRects().length)
+  const first = stops[0]
+  const last = stops.at(-1)
+  if (first && event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault()
+    const destination = event.shiftKey ? last : first
+    destination.focus()
+  }
+}
 
 const year = new Date().getFullYear()
 
@@ -86,7 +102,7 @@ export default function Layout() {
     <div className={portfolio ? 'site folio' : 'site'}>
       <a className="skip" href="#main">Skip to content</a>
       <Masthead key={'header-' + pathname} />
-      <main id="main" tabIndex={-1} key={pathname} className="page">
+      <main onKeyDown={cycleImageFocus} id="main" tabIndex={-1} key={pathname} className="page">
         <Outlet />
       </main>
 

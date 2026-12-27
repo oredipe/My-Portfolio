@@ -5,18 +5,19 @@
   .masthead, .footer, .no-print, .skip { display: none !important; }
   .page { animation: none; min-height: 0; }
   .wrap { max-width: none; padding: 0; }
-  .resume { border: 0; padding: 0; border-radius: 0; max-width: none; font-size: 8.8pt; line-height: 1.32; }
+  .resume { border: 0; padding: 0; border-radius: 0; max-width: none; font-size: 10pt; line-height: 1.35; }
   .r-head { padding-bottom: 8pt; }
   .r-name { font-size: 19pt; }
   .r-role { font-size: 11pt; margin-top: 2pt; }
-  .r-contact { font-size: 8.3pt; gap: 0; }
+  .r-id { max-width: 60%; }
+  .r-contact { font-size: 9pt; gap: 0; }
   .r-summary { font-size: 9.6pt; line-height: 1.38; }
   .r-sec { margin-top: 9pt; }
-  .r-job { padding: 4pt 0; break-inside: avoid; }
-  .r-place { font-size: 8.3pt; }
-  .r-job ul { margin-top: 2pt; gap: 1pt; }
+  .r-job { padding: 6pt 0; break-inside: avoid; }
+  .r-place { font-size: 9pt; }
+  .r-job ul { margin-top: 4pt; gap: 2pt; }
   .r-pairs { gap: 1pt; }
-  .r-h { font-size: 9pt; margin-bottom: 3pt; }
+  .r-h { break-after: avoid; font-size: 11pt; margin-bottom: 3pt; }
   .r-h-gap { margin-top: 8pt; }
   .r-cols { gap: 20pt; }
   a { text-decoration: none; color: inherit; }

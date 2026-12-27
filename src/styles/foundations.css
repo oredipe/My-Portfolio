@@ -43,3 +43,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .type-small { font-size: var(--size-small); }
 .type-caption { font-size: var(--size-caption); }
 .type-quote { font: var(--regular) var(--size-h2)/var(--leading-heading) var(--expressive); }
+
+/* Let long names and links wrap when large text outgrows a narrow column. */
+@media screen and (max-width: 480px) {
+  body, button { overflow-wrap: anywhere; }
+}

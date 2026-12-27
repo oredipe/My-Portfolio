@@ -1,6 +1,6 @@
 import { selected, products } from './data/catalogue.js'
 
-export const SITE_URL = 'https://www.orelan.xyz'
+export { SITE_URL } from './site.js'
 export const DEFAULT_DESCRIPTION = 'Olanrewaju Oredipe is a Senior Product Designer & AI-Powered Product Builder in Lagos. Explore his work in healthcare, fintech, commerce and recruitment.'
 
 export const pages = {

@@ -10,9 +10,43 @@ const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 const routes = pages
+const robots = path.join(dist, 'robots.txt')
+fs.writeFileSync(robots, fs.readFileSync(robots, 'utf8').replace(/^Sitemap: .*$/m, 'Sitemap: ' + SITE_URL + '/sitemap.xml'))
 
-// These two heroes change line count if their editorial fonts arrive after first paint.
-const heroFonts = fs.readdirSync(path.join(dist, 'assets'))
+// Resolve each lazy route's static imports, without pulling in other routes.
+const manifestPath = path.join(dist, '.vite/manifest.json')
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+fs.unlinkSync(manifestPath) // Build metadata only.
+const assets = fs.readdirSync(path.join(dist, 'assets'))
+const routeChunks = {
+  '/projects': 'Work', '/resume': 'Resume', '/contact': 'Contact', '/about': 'Identity',
+  '/projects/onehealthng': 'OneHealth', '/projects/casha-business': 'Casha',
+  '/projects/reelcruit': 'ProjectStory', '/projects/iwello': 'ProjectStory',
+  '/projects/doova': 'Product', '/projects/pendoya': 'Product',
+}
+function routeHints(route) {
+  const name = routeChunks[route] || (route.startsWith('/projects/') && 'ShortStudy')
+  const entry = Object.values(manifest).find(chunk => chunk.isDynamicEntry && chunk.name === name)
+  const visited = new Set()
+  const links = new Set()
+  function visit(chunk) {
+    if (!chunk || visited.has(chunk) || chunk.isEntry) return
+    visited.add(chunk)
+    if (!html.includes(chunk.file)) links.add(`<link rel="modulepreload" href="/${chunk.file}" />`)
+    for (const file of chunk.css || []) links.add(`<link rel="preload" as="style" crossorigin href="/${file}" />`)
+    for (const key of chunk.imports || []) visit(manifest[key])
+  }
+  visit(entry)
+  // Match the small device source on mobile. Filtered Work views may have a different first item.
+  const covers = { '/projects/onehealthng': 'onehealth-ops', '/projects/zygomed': 'zygomed-web', '/projects/sociall-ai': 'sociall-web' }
+  const cover = covers[route]
+  const mobile = cover && assets.find(file => file.startsWith(cover + '-') && file.endsWith('.webp'))
+  if (mobile) links.add(`<link rel="preload" as="image" href="/assets/${mobile}" media="(max-width: 520px) and (max-resolution: 2dppx)" />`)
+  return [...links].join('\n    ')
+}
+
+// Load the editorial fonts with the opening headings.
+const heroFonts = assets
   .filter(name => /^(instrument-serif-latin-400-normal|newsreader-latin-wght-normal)-.+\.woff2$/.test(name))
   .map(name => `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
@@ -31,7 +65,9 @@ for (const [route, m] of Object.entries(routes)) {
     .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${esc(m.title)}`)
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${esc(m.description)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${image}`)
-  if (route === '/projects/casha-business' || route === '/projects/zygomed') {
+  out = out.replace('</head>', routeHints(route) + '\n  </head>')
+  if (route === '/') out = out.replace('</head>', '<link rel="preload" as="image" href="/images/olanrewaju-dark.webp" />\n  </head>')
+  if (route === '/projects' || route.startsWith('/projects/')) {
     out = out.replace('</head>', heroFonts + '\n  </head>')
   }
   if (route === '/') {

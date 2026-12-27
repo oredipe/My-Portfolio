@@ -26,18 +26,18 @@ function Inspect({ image, original = false }) {
         <button>Close ×</button>
       </form>
       <div data-zoom={zoomed} tabIndex={0} role="region" aria-label="Image detail">{original
-        ? <img className="shot" src={refills} width="780" height="1688" alt={image.alt} />
+        ? <img className="shot" src={refills} loading="lazy" width="780" height="1688" alt={image.alt} />
         : <Shot k={image.key} alt={image.alt} />}</div>
     </dialog>
   </>
 }
 
-function Study({ study }) {
+function Study({ study, eager }) {
   const { slug, name, cover, title, platforms, years, industry } = study
   const health = slug === 'onehealthng'
   return <li>
     <Link to={'/projects/' + slug} aria-label={'View ' + name + ' case study'}>
-      <Devices slug={slug} fallback={cover} />
+      <Devices slug={slug} eager={eager} fallback={cover} />
       <h3 className="type-h3">{name} <span aria-hidden="true">↗</span></h3>
       <p className="type-large">{title}</p>
       <p className="wp-meta">{platforms.join(', ')}. {industry}, {health ? '2024 – 2026' : years}.</p>
@@ -77,7 +77,7 @@ export default function WorkPilot() {
     </div>
     <section id="selected" className="container wp-section">
       <h2 id="cs-title" className="type-h1">Selected <em>Work</em></h2>
-      <ul className="wp-studies">{studies.map(c => <Study key={c.slug} study={c} />)}</ul>
+      <ul className="wp-studies">{studies.map((c, index) => <Study eager={index === 0} key={c.slug} study={c} />)}</ul>
     </section>
     <section id="independent" className="fp wp-section" data-surface="dark">
       <div className="container">
