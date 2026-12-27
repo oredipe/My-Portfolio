@@ -16,8 +16,8 @@ const reelcruit = {
         { rows: [
           ['My role', 'Product Designer · Contract · Quebec, Canada'],
           ['Period', 'November 2022 – May 2024'],
-          ['Scope', 'Public website, candidate experience, employer portal and two administrative consoles. I designed in Figma, mentored junior designers and ran design-to-development handoffs.'],
-          ['Team', 'Ralph François, founder and product manager. Nancy, Head of Design, set direction and reviewed the work. Kalu worked on the frontend and Anselme on the backend.'],
+          ['Scope', 'As the sole product designer, I owned design from the first user flows to engineering handoff across the public website, candidate experience, employer portal and two administrative consoles.'],
+          ['Team', 'I worked directly with the Product Manager/Design Director, developers and CEO. Together we decided what information candidates and employers needed to judge a match.'],
         ] },
         passage('The design challenge', 'Reelcruit used AI to suggest matches. My work focused on the information people supplied and what they could see when deciding whether to act on a recommendation.', 'story-note'),
       ],

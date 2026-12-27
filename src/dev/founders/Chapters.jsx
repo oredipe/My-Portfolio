@@ -166,7 +166,7 @@ function Platform() {
   return <>
     <p className="fp-label">ChatGPT &amp; Codex · Implementation</p>
     <h2 tabIndex={-1} className="type-h2">What the public <em>can try.</em></h2>
-    <p className="fp-lead">I replaced tabs on the website with a grid that explains the product at a glance and gives shops and clinics their own routes. The separate web sample lets visitors explore without touching real care records.</p>
+    <p className="fp-lead">I replaced tabs with a grid so visitors could compare services before taking the next step. For customer acquisition, I gave pet lovers a path to explore the app. Shops and clinics have separate routes to enquire about joining. The separate web sample lets visitors explore without touching real care records.</p>
     <p>I explored the service with ChatGPT and gave Codex a blueprint, one experience at a time. My prompts named the role, allowed data and what should happen if a step failed. Codex wrote much of the implementation and tests. I checked the result against the brief.</p>
     <details><summary>Shared design and distribution</summary>
       <p>I used shared TypeScript design tokens across the Expo React Native app and Next.js staff tools. Expo Router supports a web export for the isolated sample on Vercel, with Cloudflare handling DNS. Authentication and private records in Supabase PostgreSQL are only partly implemented.</p>
@@ -185,7 +185,7 @@ export function Release({ product }) {
       <div>{doova ? <Money /> : <Platform />}</div>
       {doova
         ? <Showcase variant="pair doova" names={['feed', 'task']} caption="Task list and payment promise · Staging" />
-        : <Showcase variant="board" names={['website']} caption="Published informational site · Separate from the sample app" />}
+        : <Showcase variant="board" names={['website']} caption="Published website · Separate from the sample app" />}
     </section>
     <section id="release" className="container fp-section fp-split">
       <div>

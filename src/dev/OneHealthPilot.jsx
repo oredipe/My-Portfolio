@@ -1,3 +1,4 @@
+import { seniorPeriod } from './experience.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import sizes from '../imageSizes.json'
@@ -182,8 +183,8 @@ function Leadership() {
   return (
     <Chapter id="leadership" label="03   /   My role & leadership" title="From designing screens to setting direction">
       <div className="pilot-career" data-surface="dark">
-        <div><span>April 2024 – December 2025</span><h3>Product Designer &amp; Webflow Developer</h3></div>
-        <div><span>January 2026 – December 2026</span><h3>Senior Product Designer</h3></div>
+        <div><span>April 2024 – December 2025</span><h3>Product Designer</h3></div>
+        <div><span>{seniorPeriod}</span><h3>Senior Product Designer</h3></div>
       </div>
       <p className="pilot-lead">I joined on contract in April 2024. When I became Senior Product Designer, my remit expanded to include the standards another designer used to make decisions.</p>
       <Details rows={[

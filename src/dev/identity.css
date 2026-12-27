@@ -1,0 +1,65 @@
+.bio { font-size: 1.0625rem; }
+.bio :is(a, summary, section) { scroll-margin-top: 88px; }
+.bio em { color: var(--accent); font: 400 1.09em/.98 var(--expressive); letter-spacing: -.025em; }
+.bio h2 { margin: 16px 0 40px; }
+.bio-label { color: var(--accent); font: 650 .8125rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .1em; }
+.bio-section { padding-block: var(--section-space); }
+.bio-lead { font: 400 clamp(1.375rem, 2vw, 2rem)/1.34 var(--serif); letter-spacing: -.015em; text-wrap: pretty; max-width: 42ch; }
+.bio a:not(.btn), .bio summary { color: var(--accent); font: 600 1rem/1.4 var(--sans); text-decoration: none; }
+.bio a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.bio a:not(.btn):hover, .bio summary:hover { text-decoration: underline; }
+.bio-hero, .bio-columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px,7vw,128px); }
+.bio-hero { grid-template-columns: 1.27fr 1fr; align-items: center; padding-block: clamp(44px,5vw,80px); }
+.bio-hero h1 { margin: 28px 0; font-size: clamp(3rem,7.6vw,7.5rem); line-height: .97; }
+.bio-hero em { display: block; }
+.bio-role { font-size: clamp(1.2rem,1.8vw,1.75rem); font-weight: 600; line-height: 1.22; letter-spacing: -.032em; margin-bottom: 24px; text-wrap: balance; }
+.bio-hero nav, .bio-close .container > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 24px; }
+.bio-hero figure { position: relative; }
+.bio-hero img { width: 100%; border-radius: 48% 48% 16px 16px / 38% 38% 16px 16px; }
+.bio-hero .seal { position: absolute; left: -10%; bottom: 8%; width: 24%; height: auto; background: var(--lavender); padding: 4px; border-radius: 50%; transform: rotate(-14deg); }
+.bio #perspective { position: relative; padding-bottom: 0; }
+.bio #perspective::before { content: ''; position: absolute; top: 0; inset-inline: var(--gutter); border-top: 1px solid var(--border); }
+.bio-columns p + p { margin-top: 20px; color: var(--secondary); }
+.bio-columns em { display: block; }
+.bio-jobs li, .bio-practice li { display: grid; grid-template-columns: 23% 32% 1fr; gap: 22px; padding-block: 32px; border-top: 1px solid var(--border); }
+.bio-jobs li:last-child { padding-bottom: 0; }
+.bio-date { position: relative; padding-left: 24px; color: var(--accent); font-weight: 600; font-size: 1rem; }
+.bio-date::before { content: ''; position: absolute; left: 0; top: .47em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.bio-date + .bio-date { margin-top: 16px; }
+.bio small { display: block; }
+.bio-jobs h3 { margin-bottom: 8px; }
+.bio small { color: var(--secondary); font-size: .9375rem; margin-top: 8px; }
+.bio-practice li { grid-template-columns: 10% 35% 1fr; }
+.bio-index { color: var(--accent); font: 400 3rem/1 var(--expressive); }
+.bio-practice h3 { max-width: 18ch; }
+.bio details { padding: 0 clamp(18px,3vw,48px); background: var(--lavender); border-radius: var(--radius-card); }
+.bio details[open] { padding-bottom: 24px; }
+.bio summary { padding: 24px 0; cursor: pointer; }
+.bio details strong { display: block; margin-bottom: 10px; }
+.bio details .bio-columns { margin-bottom: 16px; }
+.bio details p + p { margin-top: 0; color: inherit; }
+.bio-close { background: white; text-align: center; }
+.bio-close blockquote { font: 400 clamp(2rem,3.4vw,3.625rem)/1.12 var(--expressive); max-width: 36ch; margin: auto; text-wrap: balance; }
+.bio-close figcaption { margin-top: 24px; color: var(--secondary); }
+.bio-close .container > div { justify-content: center; }
+@media (max-width: 1000px) {
+  .bio-hero { gap: 5vw; }
+  .bio-hero nav { gap: 0 14px; }
+  .bio-hero nav a:not(.btn) { font-size: .9375rem; }
+  .bio-jobs li { grid-template-columns: 40% 1fr; gap: 12px 24px; }
+  .bio-jobs li > div:first-child { grid-column: 1/-1; }
+}
+@media (max-width: 719px) {
+  .bio-hero, .bio-columns, .bio-jobs li { grid-template-columns: minmax(0,1fr); }
+  .bio-hero h1 { font-size: clamp(3rem,14vw,5.5rem); margin: 20px 0; }
+  .bio-hero figure { width: 90%; margin-left: auto; max-width: 420px; margin-right: auto; }
+  .bio-hero .seal { left: -5%; }
+  .bio h2 { margin-bottom: 24px; }
+  .bio-columns { gap: 20px; }
+  .bio #perspective h2 { margin-bottom: 0; }
+  .bio-practice li { grid-template-columns: 40px 1fr; gap: 14px; }
+  .bio-index { font-size: 2.25rem; }
+  .bio-practice li div { grid-column: 1/-1; }
+}
+@media (max-width: 1050px) { .bio-role span { display: block; } }
+.bio-date span { display: block; }

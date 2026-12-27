@@ -1,3 +1,4 @@
+import { founderPeriod, seniorEnded } from '../experience.js'
 import { Guide, Decisions, Research, Delivery, Release } from './Chapters.jsx'
 import { useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -18,7 +19,7 @@ const products = {
   pendoya: {
     name: 'Pendoya', site: 'https://pendoya.com', demo: 'https://demo.pendoya.com', tools: 'ChatGPT & OpenAI Codex',
     description: 'I’m building a community for pet lovers alongside a private space for owners to organise care, appointments and deliveries.',
-    status: 'Published website · Public sample app', note: 'Informational site and fictional demo. Wider ecosystem in development.',
+    status: 'Published website · Public sample app', note: 'Public discovery and partner enquiries. The sample uses fictional data.',
     screens: ['home', 'community'],
   },
 }
@@ -54,7 +55,13 @@ function Independent() {
   </div>
 }
 
-// Attach the two review-only changes to a separate mount of the approved homepage.
+// Only the separate preview mount receives the revised copy.
+const previewFacts = [
+  ['5+', 'Years of experience'],
+  ['15', 'Projects showcased'],
+  ['02', 'Products founded'],
+]
+
 function HomeStudy() {
   const [slot] = useState(() => {
     const section = document.createElement('section')
@@ -65,13 +72,31 @@ function HomeStudy() {
   })
   useLayoutEffect(() => {
     const intro = document.querySelector('.folio-copy .type-large')
-    const original = intro.textContent
-    intro.textContent = 'Senior Product Designer & AI-Powered Product Builder with 5+ years of experience leading end-to-end product design, building scalable design systems and turning complex problems into intuitive digital experiences. As a founder, I leverage AI to bring products from concept to deployment.'
+    const changes = new Map()
+    function revise(node, text) {
+      changes.set(node, node.textContent)
+      node.textContent = text
+    }
+    document.querySelectorAll('.folio-facts li').forEach((item, index) => {
+      const [value, label] = previewFacts[index]
+      revise(item.querySelector('strong'), value)
+      revise(item.lastChild, ' ' + label)
+    })
+    const reelcruit = document.querySelector('.folio-reelcruit')
+    revise(reelcruit.querySelector('.folio-label'), 'Recruitment / AI · Product Designer')
+    revise(reelcruit.querySelector('.type-large'), 'As the sole product designer, I designed the hiring experience for candidates, employers and administrators. After launch, recruiters found qualified candidates 25% faster.')
+    const result = [...document.querySelectorAll('.folio-impact li')].find(item => item.querySelector('p').textContent === 'Reelcruit')
+    revise(result.lastElementChild, 'Company-wide growth during my contract as Product Designer.')
+    if (seniorEnded) {
+      const story = document.querySelector('.folio-onehealthng .type-large')
+      revise(story, story.textContent.replace('I lead design', 'I led design'))
+    }
+    revise(intro, 'Senior Product Designer & AI-Powered Product Builder with 5+ years of experience leading end-to-end product design, building scalable design systems and turning complex problems into intuitive digital experiences. As a founder, I leverage AI to bring products from concept to deployment.')
     intro.classList.add('fp-bio')
     document.getElementById('work').after(slot)
     return () => {
       slot.remove()
-      intro.textContent = original
+      changes.forEach((text, node) => { node.textContent = text })
       intro.classList.remove('fp-bio')
     }
   }, [slot])
@@ -109,7 +134,7 @@ function Opening({ slug }) {
   return <header className={'fp-hero fp-' + slug} data-surface={tasks ? 'dark' : 'light'}>
     <div className="container fp-split">
       <div>
-        <p className="fp-label">Founder &amp; Product Designer · Doova Labs Limited</p>
+        <p className="fp-label">Founder &amp; Product Designer · Doova Labs Limited · {founderPeriod}</p>
         <h1 className="type-display" aria-label={product.name}><Brand product={product.name} /></h1>
         <p className="fp-question">{tasks ? <>Who pays when <em>the work is done?</em></> : <>A place to talk. <em>A place to care.</em></>}</p>
         <p className="fp-lead">{product.description}</p>
@@ -167,7 +192,7 @@ function Doova() {
 }
 
 const surfaces = [
-  ['website', 'Website', 'The published site explains the idea and invites shops and clinics to get in touch.'],
+  ['website', 'Website', 'I designed the site to earn trust before asking someone to join. It explains the services, gives prospective customers a way to explore the sample and invites shops and clinics to discuss partnerships.'],
   ['home', 'Consumer', 'The public sample lets people explore conversations, manage a pet’s day and follow fictional orders.'],
   ['merchant', 'Merchant', 'Each shop sees its own items, payment status and pickup queue. One basket can lead to two parcels.'],
   ['clinic', 'Clinic', 'The team coordinates appointments across practitioners. A sample booking reserves no real slot.'],
@@ -191,14 +216,14 @@ function Pendoya() {
     </section>
     <section className="container fp-section" id="ecosystem">
       <p className="fp-label">Experience map</p>
-      <h2 tabIndex={-1} className="type-h2">Six experiences. <em>Different permissions.</em></h2>
-      <p className="fp-lead">The website introduces the service. The app connects an owner to a shop or a clinic. Follow a parcel to operations or a visit to a veterinarian. These are intended handoffs across separate previews.</p>
+      <h2 tabIndex={-1} className="type-h2">Six experiences. <em>One connected ecosystem.</em></h2>
+      <p className="fp-lead">I designed the website to help people discover Pendoya, understand how care and community fit together and decide whether to try the sample. The map follows a parcel or a visit across separate prototypes.</p>
       <div className="fp-map" role="group" aria-label="Explore the six experiences">
         {surfaces.map(([key, label]) => <button key={key} aria-controls="surface" aria-pressed={selected === key} onClick={() => select(key)}>{label}</button>)}
       </div>
       <div className="fp-split" id="surface">
         <div aria-live="polite">
-          <p className="fp-label">{selected === 'website' ? 'Informational website' : selected === 'home' ? 'Public sample app' : 'Protected prototype · Fictional data'}</p>
+          <p className="fp-label">{selected === 'website' ? 'Published website' : selected === 'home' ? 'Public sample app' : 'Protected prototype · Fictional data'}</p>
           <h3 className="type-h2">{title}</h3>
           <p className="fp-lead">{description}</p>
           <p>Private records and authentication are in development. Sample actions do not complete payments, bookings or delivery. Pet screening uses scripted examples and has no clinical validation.</p>

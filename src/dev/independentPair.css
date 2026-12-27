@@ -1,0 +1,13 @@
+.bio-products article > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.bio-products { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto auto auto auto auto; column-gap: 4vw; margin-top: 48px; }
+.bio-products article { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+.bio-products h3 { width: fit-content; padding: 5px 12px; border-radius: 8px; background: #e7edcf; margin: 32px 0 20px; }
+.bio-products article + article h3 { background: #f7ded3; }
+.bio-products .fp-logo { height: 40px; }
+.bio-products article > div { margin-top: 12px; }
+.bio-products article:only-child { grid-column: 1; }
+@media (max-width:719px) {
+  .bio-products { grid-template-columns: minmax(0,1fr); grid-template-rows: none; gap: 40px; margin-top: 28px; }
+  .bio-products article { display: block; grid-row: auto; }
+  .bio-products h3 { margin: 24px 0 14px; }
+}

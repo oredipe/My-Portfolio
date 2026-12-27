@@ -15,6 +15,8 @@ const CashaPilot = import.meta.env.DEV && lazy(() => import('./dev/CashaPilot.js
 
 const Story = import.meta.env.DEV && lazy(() => import('./dev/ProjectStory.jsx'))
 const ShortStudy = import.meta.env.DEV && lazy(() => import('./dev/ShortStudy.jsx'))
+const WorkPilot = import.meta.env.DEV && lazy(() => import('./dev/WorkPilot.jsx'))
+const Identity = import.meta.env.DEV && lazy(() => import('./dev/Identity.jsx'))
 const FounderPilot = import.meta.env.DEV && lazy(() => import('./dev/founders/FounderPilot.jsx'))
 
 function ScrollToTop() {
@@ -36,6 +38,9 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          {import.meta.env.DEV && (
+            <Route path="pilot/work" element={<Suspense fallback={null}><WorkPilot /></Suspense>} />
+          )}
           <Route path="projects" element={<Projects />} />
           {import.meta.env.DEV && (
             <Route path="projects/onehealthng/pilot" element={<Suspense fallback={null}><Pilot /></Suspense>} />
@@ -54,6 +59,9 @@ export default function App() {
             } />
           ))}
           <Route path="projects/:slug" element={<CaseStudy />} />
+          {import.meta.env.DEV && (
+            <Route path="pilot/about" element={<Suspense fallback={null}><Identity /></Suspense>} />
+          )}
           <Route path="about" element={<About />} />
           <Route path="resume" element={<Resume />} />
           <Route path="contact" element={<Contact />} />
