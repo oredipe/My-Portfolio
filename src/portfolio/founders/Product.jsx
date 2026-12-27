@@ -1,107 +1,12 @@
-import { founderPeriod, seniorEnded } from '../experience.js'
+import { founderPeriod } from '../experience.js'
 import { Guide, Decisions, Research, Delivery, Release } from './Chapters.jsx'
-import { useLayoutEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
-import Layout from '../../components/Layout.jsx'
-import Home from '../../pages/Home.jsx'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { products } from '../../data/catalogue.js'
+import { Destinations } from './Independent.jsx'
 import { useTitle } from '../../useTitle.js'
 import { Brand, Showcase } from './Screens.jsx'
 import './founders.css'
-
-const products = {
-  doova: {
-    name: 'Doova', site: 'https://getdoova.com', tools: 'Claude & Claude Code',
-    description: 'I designed Doova for Nigerian teams commissioning research and people looking for paid tasks on their phones.',
-    status: 'Live website · Waitlist open', note: 'Revised payments tested on staging with simulated funds.',
-    screens: ['feed', 'accepted'],
-  },
-  pendoya: {
-    name: 'Pendoya', site: 'https://pendoya.com', demo: 'https://demo.pendoya.com', tools: 'ChatGPT & OpenAI Codex',
-    description: 'I’m building a community for pet lovers alongside a private space for owners to organise care, appointments and deliveries.',
-    status: 'Published website · Public sample app', note: 'Public discovery and partner enquiries. The sample uses fictional data.',
-    screens: ['home', 'community'],
-  },
-}
-
-function Destinations({ product, preview }) {
-  return <div className="fp-links">
-    {preview && <Link className="btn" to={'/pilot/' + preview} aria-label={'Preview ' + product.name + ' case study'}>View case study →</Link>}
-    <a href={product.site} aria-label={product.name + ' website'}>Website ↗</a>
-    {product.demo && <a href={product.demo}>Sample app ↗</a>}
-  </div>
-}
-
-function Independent() {
-  return <div className="container">
-    <p className="fp-label">Independent Products</p>
-    <h2 className="type-h1" id="founder-heading">From design <em>to deployment.</em></h2>
-    <p className="fp-lead">I founded two products under Doova Labs Limited. I set the strategy, design the interfaces and direct AI-assisted development. I test each change and decide what’s ready to share.</p>
-    <div className="fp-products">
-      {Object.entries(products).map(([key, product]) => (
-        <article key={key}>
-          <Showcase variant={'pair ' + key} names={product.screens} />
-          <div className="fp-lockup">
-            <h3><Brand product={product.name} /></h3>
-            <span>{product.status}</span>
-          </div>
-          <p className="type-large">{product.description}</p>
-          <p className="fp-note">Founder &amp; Product Designer · {product.tools}<br />{product.note}</p>
-          <Destinations product={product} preview={key} />
-        </article>
-      ))}
-    </div>
-    <Link className="text-link fp-more" to="/pilot/workflow">How I work with AI →</Link>
-  </div>
-}
-
-// Only the separate preview mount receives the revised copy.
-const previewFacts = [
-  ['5+', 'Years of experience'],
-  ['15', 'Projects showcased'],
-  ['02', 'Products founded'],
-]
-
-function HomeStudy() {
-  const [slot] = useState(() => {
-    const section = document.createElement('section')
-    section.id = 'independent'
-    section.className = 'fp fp-independent'
-    section.setAttribute('aria-labelledby', 'founder-heading')
-    return section
-  })
-  useLayoutEffect(() => {
-    const intro = document.querySelector('.folio-copy .type-large')
-    const changes = new Map()
-    function revise(node, text) {
-      changes.set(node, node.textContent)
-      node.textContent = text
-    }
-    document.querySelectorAll('.folio-facts li').forEach((item, index) => {
-      const [value, label] = previewFacts[index]
-      revise(item.querySelector('strong'), value)
-      revise(item.lastChild, ' ' + label)
-    })
-    const reelcruit = document.querySelector('.folio-reelcruit')
-    revise(reelcruit.querySelector('.folio-label'), 'Recruitment / AI · Product Designer')
-    revise(reelcruit.querySelector('.type-large'), 'As the sole product designer, I designed the hiring experience for candidates, employers and administrators. After launch, recruiters found qualified candidates 25% faster.')
-    const result = [...document.querySelectorAll('.folio-impact li')].find(item => item.querySelector('p').textContent === 'Reelcruit')
-    revise(result.lastElementChild, 'Company-wide growth during my contract as Product Designer.')
-    if (seniorEnded) {
-      const story = document.querySelector('.folio-onehealthng .type-large')
-      revise(story, story.textContent.replace('I lead design', 'I led design'))
-    }
-    revise(intro, 'Senior Product Designer & AI-Powered Product Builder with 5+ years of experience leading end-to-end product design, building scalable design systems and turning complex problems into intuitive digital experiences. As a founder, I leverage AI to bring products from concept to deployment.')
-    intro.classList.add('fp-bio')
-    document.getElementById('work').after(slot)
-    return () => {
-      slot.remove()
-      changes.forEach((text, node) => { node.textContent = text })
-      intro.classList.remove('fp-bio')
-    }
-  }, [slot])
-  return <><Home />{createPortal(<Independent />, slot)}</>
-}
 
 const steps = [
   ['Frame the opportunity', 'I started with the risk of doing unpaid work. The task had to say who pays and when.', 'I asked how a buyer could follow one order when two shops would send separate parcels.'],
@@ -244,37 +149,17 @@ function Pendoya() {
   </>
 }
 
-function PilotPage({ view }) {
-  useTitle((products[view]?.name || 'Founder workflow') + ' — Independent products preview')
+export default function Product({ view }) {
+  useTitle((products[view]?.name || 'Founder workflow') + ' — Independent products')
   return <article className="fp">
     {view === 'workflow' ? <h1 className="container fp-label fp-workflow-heading">Independent Products · Doova Labs Limited</h1> : (
       <><Opening slug={view} /><Guide product={view} />{view === 'doova' ? <Doova /> : <Pendoya />}</>
     )}
     <Workflow initial={products[view] ? view : 'doova'} />
     {products[view] && <Release product={view} />}
-    <nav className="container fp-links fp-end" aria-label="Independent product pilots">
-      <Link to="/pilot/home#independent">← Independent Products</Link>
-      {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/pilot/' + key}>{name} →</Link>)}
+    <nav className="container fp-links fp-end" aria-label="Independent products">
+      <Link to="/projects#independent">← Independent Products</Link>
+      {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/projects/' + key}>{name} →</Link>)}
     </nav>
   </article>
-}
-
-export default function FounderPilot() {
-  const { pathname, hash } = useLocation()
-  const view = pathname.split('/').pop()
-  const home = view === 'home'
-  useLayoutEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(hash.slice(1))
-      if (target) target.scrollIntoView({ behavior: 'instant' })
-      else window.scrollTo({ top: 0, behavior: 'instant' })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [hash])
-  // Use the original homepage shell, including the masthead and footer, inside the pilot only.
-  return <Routes location={home ? '/' : pathname}>
-    <Route element={<Layout />}>
-      <Route path={home ? '/' : pathname} element={home ? <HomeStudy /> : <PilotPage view={view} />} />
-    </Route>
-  </Routes>
 }

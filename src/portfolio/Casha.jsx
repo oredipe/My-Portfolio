@@ -331,7 +331,7 @@ function Experiences() {
 }
 
 export default function CashaPilot() {
-  useTitle('Casha Business — Case study preview')
+  useTitle('Casha Business')
   return (
     <article className="pilot casha">
       <Cover />

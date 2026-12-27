@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { profile } from '../data/profile.js'
 import { ArtCluster } from './Art.jsx'
@@ -12,10 +12,52 @@ const nav = [
   ['/contact', 'Contact'],
 ]
 
-export default function Layout() {
-  const { pathname } = useLocation()
+const year = new Date().getFullYear()
+
+function Masthead() {
   const [open, setOpen] = useState(false)
-  useEffect(() => setOpen(false), [pathname])
+
+  return (
+    <header className="masthead" onKeyDown={event => {
+      if (open && event.key === 'Escape') {
+        setOpen(false)
+        event.currentTarget.querySelector('.menu-btn').focus()
+      }
+    }} onBlur={event => {
+      if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+    }}>
+      <div className="wrap masthead-row">
+        <Link to="/" onClick={() => setOpen(false)} className="wordmark" aria-label="Orelan, Olanrewaju Oredipe's portfolio, home">
+          <Logo />
+        </Link>
+        <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
+        </button>
+        <nav id="site-nav" className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
+          {nav.map(([to, label]) => (
+            <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({ isActive }) => [to === '/contact' ? 'nav-contact-m' : '', isActive ? 'is-active' : ''].join(' ').trim() || undefined}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <NavLink to="/contact" className={({ isActive }) => `contact-pill${isActive ? ' is-active' : ''}`}>Contact</NavLink>
+      </div>
+    </header>
+  )
+}
+
+export default function Layout() {
+  const { pathname, hash } = useLocation()
+  const lastPath = useRef(pathname)
+  useLayoutEffect(() => {
+    const target = document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (lastPath.current !== pathname) document.getElementById('main').focus({ preventScroll: true })
+    }
+    lastPath.current = pathname
+  }, [pathname, hash])
 
   // Gentle reveal as blocks scroll into view. Runs per page; skipped when people prefer less motion.
   useEffect(() => {
@@ -43,33 +85,8 @@ export default function Layout() {
   return (
     <div className={portfolio ? 'site folio' : 'site'}>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="masthead" onKeyDown={event => {
-        if (open && event.key === 'Escape') {
-          setOpen(false)
-          event.currentTarget.querySelector('.menu-btn').focus()
-        }
-      }} onBlur={event => {
-        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
-      }}>
-        <div className="wrap masthead-row">
-          <Link to="/" className="wordmark" aria-label="Orelan, Olanrewaju Oredipe's portfolio, home">
-            <Logo />
-          </Link>
-          <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
-            {open ? 'Close' : 'Menu'}
-          </button>
-          <nav id="site-nav" className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
-            {nav.map(([to, label]) => (
-              <NavLink key={to} to={to} className={({ isActive }) => [to === '/contact' ? 'nav-contact-m' : '', isActive ? 'is-active' : ''].join(' ').trim() || undefined}>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-          <NavLink to="/contact" className={({ isActive }) => `contact-pill${isActive ? ' is-active' : ''}`}>Contact</NavLink>
-        </div>
-      </header>
-
-      <main id="main" key={pathname} className="page">
+      <Masthead key={'header-' + pathname} />
+      <main id="main" tabIndex={-1} key={pathname} className="page">
         <Outlet />
       </main>
 
@@ -94,7 +111,7 @@ export default function Layout() {
           </ul>
           <div className="footer-sign">
             <Seal size={72} className="footer-seal" />
-            <p className="footer-small">Designed and built by Olanrewaju Oredipe in Lagos, {new Date().getFullYear()}.</p>
+            <p className="footer-small">Designed and built by Olanrewaju Oredipe in Lagos, {year}.</p>
           </div>
         </div>
       </footer>

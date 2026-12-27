@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Devices from '../components/Devices.jsx'
 import Shot from '../components/Shot.jsx'
 import { useTitle } from '../useTitle.js'
-import { caseStudies } from '../data/caseStudies.js'
+import { caseStudies } from '../data/projects.js'
 import { stories } from './stories.js'
 import '../styles/portfolio.css'
 import './pilot.css'
@@ -167,8 +167,10 @@ function Chapter({ chapter, index, slug }) {
 
 export default function ProjectStory({ slug }) {
   const story = stories[slug]
-  const next = caseStudies[caseStudies.findIndex(item => item.slug === slug) + 1]
-  useTitle(story.name + ' — Case study preview', story.intro)
+  const index = caseStudies.findIndex(item => item.slug === slug)
+  const project = caseStudies[index]
+  const next = caseStudies[index + 1]
+  useTitle(story.name)
   return (
     <article className={'pilot story story-' + slug}>
       <Hero slug={slug} story={story} />
@@ -179,7 +181,10 @@ export default function ProjectStory({ slug }) {
         </div>
       </div>
       <div className="wrap pilot-end">
-        <Link to="/projects">← All work</Link>
+        <div className="study-links">
+          <Link to="/projects">← All work</Link>
+          {project.site && <a href={project.site} rel="noreferrer" target="_blank">{project.name} {project.historicalSite ? 'historical URL (may be unavailable)' : 'website'} ↗</a>}
+        </div>
         <Link className="pilot-next" to={'/projects/' + next.slug}>
           <div>
             <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry}</p>

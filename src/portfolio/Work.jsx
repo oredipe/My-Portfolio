@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { caseStudies, gallery, typeOf } from '../data/caseStudies.js'
+import { useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { products, selected, independent } from '../data/catalogue.js'
+import { gallery, typeOf } from '../data/projects.js'
 import Devices from '../components/Devices.jsx'
 import Shot from '../components/Shot.jsx'
 import refills from '../assets/onehealth-refills.png'
@@ -9,8 +10,6 @@ import { useTitle } from '../useTitle.js'
 import IndependentPair from './IndependentPair.jsx'
 import './workPilot.css'
 
-const order = ['onehealthng', 'casha-business', 'reelcruit', 'iwello']
-const selected = [...order.map(slug => caseStudies.find(c => c.slug === slug)), ...caseStudies.filter(c => !order.includes(c.slug))]
 const filters = ['All', 'Mobile apps', 'Websites', 'Web apps']
 
 function Inspect({ image, original = false }) {
@@ -26,7 +25,9 @@ function Inspect({ image, original = false }) {
         <button type="button" onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Fit image' : 'Actual size'}</button>
         <button>Close ×</button>
       </form>
-      <div data-zoom={zoomed} tabIndex={0} role="region" aria-label="Image detail"><Shot k={image.key} alt={image.alt} /></div>
+      <div data-zoom={zoomed} tabIndex={0} role="region" aria-label="Image detail">{original
+        ? <img className="shot" src={refills} width="780" height="1688" alt={image.alt} />
+        : <Shot k={image.key} alt={image.alt} />}</div>
     </dialog>
   </>
 }
@@ -35,28 +36,24 @@ function Study({ study }) {
   const { slug, name, cover, title, platforms, years, industry } = study
   const health = slug === 'onehealthng'
   return <li>
-    <Link to={'/projects/' + slug + '/pilot'} aria-label={'View ' + name + ' case study'}>
-      <Devices slug={slug} fallback={cover} phoneScreen={health && <img className="shot" src={refills} alt="" width="780" height="1688" />} />
+    <Link to={'/projects/' + slug} aria-label={'View ' + name + ' case study'}>
+      <Devices slug={slug} fallback={cover} />
       <h3 className="type-h3">{name} <span aria-hidden="true">↗</span></h3>
       <p className="type-large">{title}</p>
       <p className="wp-meta">{platforms.join(', ')}. {industry}, {health ? '2024 – 2026' : years}.</p>
     </Link>
-    {health && <Inspect original image={{ key: 'mock/onehealth-refills', alt: 'OneHealthNG original refill artwork' }} />}
+    {health && <Inspect original image={{ alt: 'OneHealthNG original refill artwork' }} />}
   </li>
 }
 
 export default function WorkPilot() {
-  useTitle('Work — Portfolio preview')
+  useTitle('Work')
   const [params, setParams] = useSearchParams()
   const type = filters.find(item => item === params.get('type')) || 'All'
-  const { hash } = useLocation()
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-  }, [hash])
   const keep = item => type === 'All' || item.type === type || typeOf(item.platforms).includes(type)
   const studies = selected.filter(keep)
   const extras = gallery.filter(keep)
-  const showDoova = type !== 'Mobile apps'
+  const visible = independent.filter(slug => keep(products[slug]))
   return <div className="wp">
     <header className="container wp-head">
       <h1 className="type-display">Work<em>.</em></h1>
@@ -69,12 +66,17 @@ export default function WorkPilot() {
     <div className="container">
       <div className="wp-filter" role="group" aria-label="Filter projects by type">
         {filters.map(item => <button key={item} aria-pressed={type === item}
-          onClick={() => setParams(item === 'All' ? {} : { type: item }, { replace: true, preventScrollReset: true })}>{item}</button>)}
+          onClick={() => {
+            const next = new URLSearchParams(params)
+            if (item === 'All') next.delete('type')
+            else next.set('type', item)
+            setParams(next, { preventScrollReset: true })
+          }}>{item}</button>)}
       </div>
-      <p className="wp-count" aria-live="polite">{studies.length} professional case studies · {showDoova ? '2 independent products' : '1 independent product'} · {extras.length} shorter projects</p>
+      <p className="wp-count" aria-live="polite">{studies.length} professional case studies · {visible.length} independent {visible.length === 1 ? 'product' : 'products'} · {extras.length} shorter projects</p>
     </div>
     <section id="selected" className="container wp-section">
-      <h2 className="type-h1">Selected <em>Work</em></h2>
+      <h2 id="cs-title" className="type-h1">Selected <em>Work</em></h2>
       <ul className="wp-studies">{studies.map(c => <Study key={c.slug} study={c} />)}</ul>
     </section>
     <section id="independent" className="fp wp-section" data-surface="dark">
@@ -82,11 +84,11 @@ export default function WorkPilot() {
         <p className="fp-label">Founder &amp; Product Designer · Doova Labs Limited · {founderPeriod}</p>
         <h2 className="type-h1">Independent <em>Products</em></h2>
         <p className="type-large">I founded both products, designed their interfaces and directed AI-assisted development from the first brief through testing and release decisions.</p>
-        <IndependentPair showDoova={showDoova} />
+        <IndependentPair visible={visible} />
       </div>
     </section>
     <section id="more-work" className="container wp-section">
-      <h2 className="type-h1">More <em>Work</em></h2>
+      <h2 id="mw-title" className="type-h1">More <em>Work</em></h2>
       <ul className="wp-extras">{extras.map(g => <li key={g.slug}>
         <div className="wp-board">{g.images.map(image => <Inspect key={image.key} image={image} />)}</div>
         <h3 className="type-h3">{g.name}</h3>

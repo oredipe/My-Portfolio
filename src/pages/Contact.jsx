@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { profile } from '../data/profile.js'
 import { useTitle } from '../useTitle.js'
 import { ArtCluster } from '../components/Art.jsx'
-import { PDF } from './Resume.jsx'
+import { PDF } from '../data/downloads.js'
 
 export default function Contact() {
   useTitle('Contact')

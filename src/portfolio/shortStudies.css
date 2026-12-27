@@ -11,17 +11,8 @@
 .brief-opening .stage { background: transparent; }
 .brief-qshelter > header { background: #e6edfb; }
 .brief-qshelter .stage-blue { --lw: 80cqi; aspect-ratio: 1.42; }
-/* Give the complete listing white margins inside the wider laptop display. */
-.brief-qshelter .dev-screen .shot { padding-inline: 14%; background: white; }
 .brief-naijafxrates .brief-title { grid-area: 1 / 2; }
-.brief-naijafxrates .stage-amber { --pw: 34cqi; gap: 7cqi; aspect-ratio: 1.22; }
-/* The phone viewport ends between the complete rates table and the chart.
-   The full-height board follows in the markets chapter. */
-.brief-naijafxrates .dev-phone .shot {
-  aspect-ratio: 400 / 730;
-  object-fit: cover;
-  object-position: top;
-}
+.brief-naijafxrates .stage-amber { --pw: 30cqi; gap: 7cqi; aspect-ratio: 1.22; }
 .brief-zygomed > header { background: #e3f2f6; }
 .brief-zygomed .brief-opening {
   grid-template-columns: minmax(0, 1fr);
@@ -37,16 +28,8 @@
 .brief-zygomed .story-intro { grid-column: 2; grid-row: 1 / 4; }
 .brief-zygomed .story-deck { font-size: clamp(2rem, 2.7vw, 3rem); max-width: none; }
 .brief-zygomed .folio-images { width: min(100%, 960px); margin-inline: auto; }
-.brief-zygomed .stage-sky {
-  --lw: 55cqi;
-  --pw: 18cqi;
-  aspect-ratio: 1.8;
-  gap: 10cqi;
-  justify-content: center;
-}
-.brief-zygomed .stage-sky .dev-laptop { margin: 0; }
-.brief-zygomed .stage-sky .dev-phone { position: relative; right: auto; bottom: auto; }
-.brief-sociall-ai .stage-plum { background: var(--lavender); --lw: 74cqi; }
+.brief-zygomed .stage-sky { aspect-ratio: 1.8; --lw: 72cqi; --pw: 20cqi; }
+.brief-sociall-ai .stage-plum { background: var(--lavender); aspect-ratio: 1.55; }
 .brief .pilot-body { --section-space: clamp(40px, 4.5vw, 72px); }
 .brief-credit {
   display: grid;

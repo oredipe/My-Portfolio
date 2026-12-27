@@ -1,23 +1,10 @@
 import { Link } from 'react-router-dom'
 import Devices from '../components/Devices.jsx'
-import Shot from '../components/Shot.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import { useTitle } from '../useTitle.js'
 import { Contents, Illustration } from './ProjectStory.jsx'
 import { shortStudies } from './shortStudies.js'
 import './shortStudies.css'
-
-function Showcase({ slug }) {
-  if (slug !== 'sociall-ai') return <Devices slug={slug} />
-  return (
-    <div className="stage stage-plum">
-      <div className="dev-laptop">
-        <div className="dev-screen"><Shot eager k="mock/sociall-web" alt="" /></div>
-        <div className="dev-base" />
-      </div>
-    </div>
-  )
-}
 
 function Opening({ project, study }) {
   const { slug, industry, name, facts } = project
@@ -33,7 +20,7 @@ function Opening({ project, study }) {
           <p className="story-intro">{study.intro}</p>
         </div>
         <div className="folio-images" role="img" aria-label={study.cover}>
-          <Showcase slug={slug} />
+          <Devices slug={slug} eager />
         </div>
       </div>
     </header>
@@ -84,7 +71,7 @@ export default function ShortStudy({ slug }) {
   const project = caseStudies[index]
   const next = caseStudies[(index + 1) % caseStudies.length]
   const blocks = project.sections.flatMap(section => section.blocks)
-  useTitle(project.name + ' — Case study preview', study.intro)
+  useTitle(project.name)
   return (
     <article className={'pilot story brief brief-' + slug}>
       <Opening project={project} study={study} />
@@ -97,7 +84,10 @@ export default function ShortStudy({ slug }) {
         </div>
       </div>
       <nav className="wrap pilot-end" aria-label="Project navigation">
-        <Link to="/projects">← All work</Link>
+        <div className="study-links">
+          <Link to="/projects">← All work</Link>
+          {project.site && <a href={project.site} rel="noreferrer" target="_blank">{project.name} {project.historicalSite ? 'historical URL (may be unavailable)' : 'website'} ↗</a>}
+        </div>
         <Link className="pilot-next" to={'/projects/' + next.slug}>
           <div>
             <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry}</p>

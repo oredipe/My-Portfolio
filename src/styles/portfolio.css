@@ -175,13 +175,17 @@
 .folio-images .stage-green {
   background: #dceddf;
   aspect-ratio: 16 / 9;
-  --lw: 55cqi;
-  --pw: 17cqi;
+  --lw: 69cqi;
+  --pw: 19cqi;
 }
+.folio-images .stage-plum { --lw: 72cqi; --pw: 21cqi; }
 .folio-images .stage-lime { background: #e5efcf; }
 .folio-images .stage-navy { background: #dce2f2; --lw: 73cqi; }
 .folio-images .stage-lilac { background: #e9e3f8; }
-.folio-images .shot {
+/* Only whole-screen artwork sets its own height. Long pages use the device viewport. */
+.folio-images .stage-navy .dev-screen,
+.folio-images :is(.stage-lime, .story-combo) .dev-phone { aspect-ratio: auto; }
+.folio-images :is(.stage-navy, .stage-lime) .shot {
   height: auto;
   object-fit: contain;
 }
@@ -190,7 +194,6 @@
 }
 .folio-images .dev-screen {
   position: relative;
-  aspect-ratio: auto;
   padding: calc(.016 * var(--lw));
   padding-bottom: calc(.023 * var(--lw));
   background: #111114;
@@ -218,11 +221,7 @@
   background: linear-gradient(90deg, #87898f, #bebfc2 9%, #bebfc2 91%, #87898f);
 }
 
-/* The phone sits beside the display, clear of the dashboard controls. */
-.folio-images .stage-combo .dev-laptop { margin-left: 12cqi; }
-.folio-images .stage-combo .dev-phone { right: 10cqi; bottom: 4cqi; }
 .folio-images .dev-phone {
-  aspect-ratio: auto;
   padding: calc(.034 * var(--pw));
   background: #101013;
   border-radius: calc(.155 * var(--pw));
@@ -230,13 +229,6 @@
     0 .8cqi 1cqi -.2cqi var(--shadow), 0 2.8cqi 3.5cqi -.7cqi var(--shadow);
 }
 .folio-images .dev-phone .shot { border-radius: calc(.12 * var(--pw)); }
-/* Keep the original frame geometry and extend the app's bottom margin. */
-.folio-images .dev-phone .refill-screen {
-  aspect-ratio: 298 / 676;
-  object-fit: contain;
-  object-position: center top;
-  background: #f8fafc;
-}
 .folio-images .dev-phone::before, .folio-images .dev-phone::after {
   content: '';
   position: absolute;
@@ -284,9 +276,7 @@
 @media (max-width: 720px) {
   .folio-images .stage-green {
     aspect-ratio: 3 / 2;
-    --lw: 60cqi;
-    --pw: 19cqi;
+    --lw: 72cqi;
+    --pw: 21cqi;
   }
-  .folio-images .stage-combo .dev-laptop { margin-left: 9cqi; }
-  .folio-images .stage-combo .dev-phone { right: 5cqi; bottom: 6cqi; }
 }

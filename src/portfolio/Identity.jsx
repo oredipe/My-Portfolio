@@ -7,16 +7,16 @@ import IndependentPair from './IndependentPair.jsx'
 import './identity.css'
 
 const practices = [
-  ['Product strategy and design', 'Casha Business', '/projects/casha-business/pilot', 'A one-page idea left the business rules open. I researched what owners needed, wrote requirements, mapped the flows and prototyped them for review with the product manager and client.', 'Figma, FigJam and Notion'],
-  ['Design leadership and systems', 'OneHealthNG', '/projects/onehealthng/pilot', 'I adapted shared components for the pharmacy and operations teams. In reviews with a junior designer, I used the same standards to explain what to reuse and where the task called for a different pattern.', 'Figma libraries, design reviews and engineering handoff'],
-  ['AI-assisted product development', 'Doova', '/pilot/doova', 'I kept the payment rules in Claude’s project context. When a draft removed the creator’s ability to review work, I put it back. Four scheduled agents read operational reports and draft responses. I decide what needs action.', 'Claude, Claude Code, ChatGPT and OpenAI Codex'],
-  ['Implementation and quality', 'Pendoya', '/pilot/pendoya', 'I build sites in Webflow and work with HTML and CSS. On Pendoya I directed Codex through small changes, checked Home on my iPhone and kept the public sample separate from private records.', 'Git, GitHub, Webflow, Vercel and Cloudflare'],
+  ['Product strategy and design', 'Casha Business', '/projects/casha-business', 'A one-page idea left the business rules open. I researched what owners needed, wrote requirements, mapped the flows and prototyped them for review with the product manager and client.', 'Figma, FigJam and Notion'],
+  ['Design leadership and systems', 'OneHealthNG', '/projects/onehealthng', 'I adapted shared components for the pharmacy and operations teams. In reviews with a junior designer, I used the same standards to explain what to reuse and where the task called for a different pattern.', 'Figma libraries, design reviews and engineering handoff'],
+  ['AI-assisted product development', 'Doova', '/projects/doova', 'I kept the payment rules in Claude’s project context. When a draft removed the creator’s ability to review work, I put it back. Four scheduled agents read operational reports and draft responses. I decide what needs action.', 'Claude, Claude Code, ChatGPT and OpenAI Codex'],
+  ['Implementation and quality', 'Pendoya', '/projects/pendoya', 'I build sites in Webflow and work with HTML and CSS. On Pendoya I directed Codex through small changes, checked Home on my iPhone and kept the public sample separate from private records.', 'Git, GitHub, Webflow, Vercel and Cloudflare'],
 ]
 
 function Experience() {
   return <section id="experience" className="container bio-section">
     <p className="bio-label">Experience</p>
-    <h2 className="type-h1">From individual flows <em>to leading design.</em></h2>
+    <h2 id="yby-title" className="type-h1">From individual flows <em>to leading design.</em></h2>
     <ol className="bio-jobs">
       {experience.map(({ company, role, dates, arrangement, story, slug }) => (
         <li key={company + role}>
@@ -25,7 +25,7 @@ function Experience() {
           </p>)}
           </div>
           <div><h3 className="type-h3">{company}</h3><p>{role}</p><small>{arrangement}</small></div>
-          <div><p>{story}</p>{slug && <Link to={'/projects/' + slug + '/pilot'}>Explore {company} →</Link>}</div>
+          <div><p>{story}</p>{slug && <Link to={'/projects/' + slug}>Explore {company} →</Link>}</div>
         </li>
       ))}
     </ol>
@@ -62,13 +62,13 @@ function Practice() {
         <p><strong>My operating decisions</strong>I define the task, the context and what must stay unchanged. I manage release branches, staging and production on Vercel, DNS on Cloudflare and checks for email and phone verification.</p>
         <p><strong>Inside the products</strong>I direct AI-assisted implementation with Next.js, Expo and Supabase. I check the behaviour of service connections, database rules and authentication flows. Pendoya’s private records and authentication are still in development.</p>
       </div>
-      <Link to="/pilot/workflow">Follow my AI workflow →</Link>
+      <Link to="/projects/doova#workflow">Follow my AI workflow →</Link>
     </details>
   </section>
 }
 
 export default function Identity() {
-  useTitle('About Olanrewaju Oredipe — Professional identity preview')
+  useTitle('About Olanrewaju Oredipe')
   const quote = quotes.find(item => item.name === 'Tolu Araba')
   return <article className="bio">
     <header className="container bio-hero">

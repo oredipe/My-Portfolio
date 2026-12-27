@@ -20,22 +20,21 @@
 .wp-studies h3 { display: flex; justify-content: space-between; }
 .wp .wp-meta { margin-block: 8px 12px; }
 .wp .wp-original { min-height: 32px; font-size: .875rem; }
-.wp .stage { aspect-ratio: 1.55; border-radius: var(--radius-card); --lw: 72cqi; }
-.wp .stage-blue { --lw: 54cqi; }
-.wp .stage-combo { --lw: 58cqi; --pw: 20cqi; gap: 7cqi; justify-content: center; }
-.wp .stage-combo .dev-phone { position: static; }
-.wp .stage-combo .dev-laptop { margin: 0; }
-.wp .stage-plum { --pw: 17cqi; }
-.wp .stage-amber { --pw: 16cqi; }
+/* Use the original fixed device viewports. Only Casha shows whole phone artwork. */
+.wp .stage { aspect-ratio: 1.55; border-radius: var(--radius-card); }
+.wp .stage-laptop-only { --lw: 74cqi; }
+.wp .stage-amber { --pw: 21cqi; gap: 5cqi; }
+.wp .stage-amber .dev-phone-0 { transform: translateY(3cqb); }
+.wp .stage-amber .dev-phone-1 { transform: translateY(-3cqb); }
 .wp .stage-lime { --pw: 21cqi; }
-.wp .stage :is(.dev-screen,.dev-phone) { aspect-ratio: auto; }
-.wp .stage .shot { height: auto; object-fit: contain; }
+.wp .stage-lime .dev-phone { aspect-ratio: auto; }
+.wp .stage-lime .shot { height: auto; }
 .wp .bio-products { font-size: 1.0625rem; }
 .wp small { margin-top: 10px; }
 .wp-extras { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .wp-board { display: flex; justify-content: center; align-items: center; aspect-ratio: 1.5; gap: 8px; background: var(--lavender); border-radius: 14px; padding: 12px; container-type: inline-size; }
-.wp .wp-image { min-width: 0; position: relative; cursor: zoom-in; }
-.wp-image .shot { max-height: 62cqi; object-fit: contain; width: auto; border-radius: 4px; }
+.wp .wp-image { flex: 1; min-width: 0; position: relative; cursor: zoom-in; }
+.wp-image .shot { height: 59cqi; object-fit: contain; width: 100%; border-radius: 4px; }
 .wp-image span { position: absolute; right: 0; bottom: 0; background: var(--paper); padding: 4px 8px; border-radius: 6px 0 0; }
 .wp-extras a { margin-top: 8px; }
 .wp-extras dialog { background: white; border: none; border-radius: 12px; padding: 0; max-width: 94vw; max-height: 92dvh; }
@@ -57,3 +56,9 @@ body:has(.wp dialog[open]) { overflow: hidden; }
 .wp #more-work { scroll-margin-top: 84px; }
 .wp form { display: flex; justify-content: space-between; gap: 16px; }
 .wp dialog [data-zoom=true] img { max-width: none; }
+.wp .wp-studies dialog [data-zoom=false] img {
+  width: auto;
+  height: auto;
+  max-height: calc(92dvh - 60px);
+  margin-inline: auto;
+}

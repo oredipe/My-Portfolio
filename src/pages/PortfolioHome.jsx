@@ -1,17 +1,19 @@
+import { Independent } from '../portfolio/founders/Independent.jsx'
+import { seniorEnded } from '../portfolio/experience.js'
+import { independent, projectCount } from '../data/catalogue.js'
 import { Link } from 'react-router-dom'
 import Ribbon from '../brand/Ribbon.jsx'
 import Devices from '../components/Devices.jsx'
-import refills from '../assets/onehealth-refills.png'
-import { caseStudies, gallery } from '../data/caseStudies.js'
+import { caseStudies, gallery } from '../data/projects.js'
 import { quotes } from '../data/testimonials.js'
-import { PDF } from './Resume.jsx'
+import { PDF } from '../data/downloads.js'
 import '../styles/portfolio.css'
 
 const features = [
   {
     slug: 'onehealthng',
     role: 'Senior Product Designer',
-    story: 'I lead design across the online pharmacy, mobile app and procurement dashboards. A shared design system connects the patient experience with the tools pharmacy teams use every day.',
+    story: (seniorEnded ? 'I led' : 'I lead') + ' design across the online pharmacy, mobile app and procurement dashboards. A shared design system connects the patient experience with the tools pharmacy teams use every day.',
     alt: 'OneHealthNG pharmacy operations dashboard and mobile prescription refills',
   },
   {
@@ -22,8 +24,8 @@ const features = [
   },
   {
     slug: 'reelcruit',
-    role: 'Lead Product Designer',
-    story: 'I designed both sides of an AI hiring marketplace and the tools to run it. After launch, recruiters found qualified candidates 25% faster.',
+    role: 'Product Designer',
+    story: 'As the sole product designer, I designed the hiring experience for candidates, employers and administrators. After launch, recruiters found qualified candidates 25% faster.',
     alt: 'Reelcruit job matches dashboard on desktop',
   },
   {
@@ -36,7 +38,7 @@ const features = [
 
 const outcomes = [
   ['35%', 'higher engagement', 'OneWellness', 'Engagement rose after I improved the app’s user experience.'],
-  ['20%', 'revenue growth', 'Reelcruit', 'A company-wide result during the period I led design.'],
+  ['20%', 'revenue growth', 'Reelcruit', 'Company-wide growth during my contract as Product Designer.'],
   ['+40', 'bookings per week', 'iWello', 'Patients booked 40 more appointments a week after the 2021 launch.'],
   ['10%', 'more site traffic', 'OneHealthNG', 'Traffic grew with the whitepaper site I designed and built in Webflow.'],
 ]
@@ -57,7 +59,7 @@ function Intro() {
             <p className="availability">Available for new opportunities</p>
             <p className="folio-name">Hi, I'm Olanrewaju Oredipe.</p>
             <h1 id="intro-title" className="type-display">I design for the moments people <em>can’t afford to get wrong.</em></h1>
-            <p className="type-large">Senior Product Designer with 5+ years of experience turning complex problems into intuitive digital products, building scalable design systems and leading design from idea to launch.</p>
+            <p className="type-large fp-bio">Senior Product Designer &amp; AI-Powered Product Builder with 5+ years of experience leading end-to-end product design, building scalable design systems and turning complex problems into intuitive digital experiences. As a founder, I leverage AI to bring products from concept to deployment.</p>
             <div className="folio-actions">
               <a className="btn" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
               <a className="btn btn-quiet" href={PDF} download>Download CV
@@ -73,9 +75,9 @@ function Intro() {
           </div>
         </div>
         <ul className="folio-facts">
-          <li><strong>5+</strong> years of experience</li>
-          <li><strong>13</strong> products designed</li>
-          <li><strong>Global</strong> design experience</li>
+          <li><strong>5+</strong> Years of experience</li>
+          <li><strong>{projectCount}</strong> Projects showcased</li>
+          <li><strong>{String(independent.length).padStart(2, '0')}</strong> Products founded</li>
         </ul>
       </div>
     </section>
@@ -89,13 +91,7 @@ function Showcase({ feature }) {
     <li className={`folio-project folio-reveal folio-${slug}`}>
       <Link to={`/projects/${slug}`} aria-label={`View ${project.name} case study`}>
         <div className="folio-images" role="img" aria-label={alt}>
-          <Devices
-            slug={slug}
-            fallback={project.cover}
-            phoneScreen={slug === 'onehealthng' && (
-              <img className="shot refill-screen" src={refills} width="780" height="1688" alt="" loading="lazy" decoding="async" />
-            )}
-          />
+          <Devices slug={slug} fallback={project.cover} />
         </div>
         <div className="folio-caption">
           <p className="folio-label">{project.industry} · {role}</p>
@@ -121,6 +117,7 @@ export default function PortfolioHome({ children }) {
         <Link className="btn btn-quiet" to="/projects">Explore all projects ↗</Link>
       </section>
 
+      <Independent />
       <section className="folio-impact">
         <div className="container">
           <h2 className="type-h2">Product impact</h2>

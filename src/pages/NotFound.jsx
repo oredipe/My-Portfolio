@@ -1,6 +1,18 @@
+import { useEffect } from 'react'
+import { useTitle } from '../useTitle.js'
 import { Link } from 'react-router-dom'
 
 export default function NotFound() {
+  useTitle('Page not found')
+  useEffect(() => {
+    document.querySelector('link[rel="canonical"]')?.remove()
+    if (!document.querySelector('meta[name="robots"]')) {
+      const robots = document.createElement('meta')
+      robots.name = 'robots'
+      robots.content = 'noindex'
+      document.head.appendChild(robots)
+    }
+  }, [])
   return (
     <div className="wrap page-head notfound">
       <h1 className="page-title">This page doesn't exist</h1>

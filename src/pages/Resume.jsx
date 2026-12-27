@@ -2,7 +2,7 @@ import { profile, resume } from '../data/profile.js'
 import { useTitle } from '../useTitle.js'
 import { Seal } from '../brand/Owl.jsx'
 
-export const PDF = `${import.meta.env.BASE_URL}Olanrewaju-Oredipe-Resume.pdf`
+import { PDF } from '../data/downloads.js'
 
 export default function Resume() {
   useTitle('Resume')
@@ -11,7 +11,7 @@ export default function Resume() {
       <div className="resume-bar no-print">
         <h1 className="page-title">Resume</h1>
         <div className="actions">
-          <a className="btn" href={PDF} download>Download PDF</a>
+          <a className="btn" href={PDF} download>Download original CV</a>
           <button className="btn btn-quiet" onClick={() => window.print()}>Print</button>
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function Resume() {
             <div className="r-job" key={e.role + e.company}>
               <div className="r-job-head">
                 <p><strong>{e.role}</strong>, {e.company}</p>
-                <p className="r-dates">{e.dates}</p>
+                <p className="r-dates">{e.dates.map(date => <span key={date} style={{ display: 'block' }}>{date}</span>)}</p>
               </div>
               <p className="r-place">{e.place}</p>
               <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>

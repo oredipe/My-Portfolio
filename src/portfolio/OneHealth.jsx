@@ -1,6 +1,7 @@
 import { seniorPeriod } from './experience.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Devices from '../components/Devices.jsx'
 import sizes from '../imageSizes.json'
 import refills from '../assets/onehealth-refills.png'
 import { caseStudies } from '../data/caseStudies.js'
@@ -128,15 +129,7 @@ function Cover() {
           <a href="#overview">Explore the case study <span aria-hidden="true">↓</span></a>
         </div>
         <div className="folio-images" role="img" aria-label="OneHealthNG pharmacy dashboard and mobile refills">
-          <div className="stage stage-green stage-combo stage-n1">
-            <div className="dev-laptop">
-              <div className="dev-screen"><img className="shot" src="/images/mock/onehealth-ops.webp" width="1728" height="1397" fetchPriority="high" alt="" /></div>
-              <div className="dev-base" />
-            </div>
-            <div className="dev-phone dev-phone-0">
-              <img className="shot refill-screen" src={refills} width="780" height="1688" alt="" />
-            </div>
-          </div>
+          <Devices slug="onehealthng" eager />
         </div>
       </div>
     </header>
@@ -351,7 +344,7 @@ function NextProject() {
 }
 
 export default function OneHealthPilot() {
-  useTitle('OneHealthNG — Case study preview')
+  useTitle('OneHealthNG')
   return (
     <article className="pilot">
       <Cover />

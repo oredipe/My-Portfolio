@@ -209,7 +209,7 @@ body:has(.pilot dialog[open]) { overflow: hidden; }
 .pilot-flow li + li::before { content: '→'; color: var(--accent); font-size: 1.5rem; }
 .pilot-sites { margin-top: 32px; }
 .pilot-sites div { padding-block: 18px; border-top: var(--pilot-line); display: grid; grid-template-columns: 40% 1fr; gap: 12px; }
-.pilot-sites dd, .pilot small { color: var(--secondary-light); }
+.pilot-sites dd, .pilot small { color: var(--secondary); }
 .pilot-results div { border-top: var(--pilot-line); padding-top: 24px; }
 .pilot-results dt, .pilot-commercial dt { font-weight: 550; }
 .pilot-results strong {

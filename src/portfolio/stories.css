@@ -29,7 +29,7 @@
 .story .story-combo.stage { --lw: 52cqi; --pw: 16cqi; gap: 9cqi; aspect-ratio: 2.25; }
 .story-combo .dev-phone { position: relative; }
 .story-combo svg { display: block; width: 100%; border-radius: 12% / 5%; overflow: hidden; }
-.story .stage-blue { --lw: 58cqi; }
+.story .stage-blue { --lw: 76cqi; }
 .story .pilot-body { --section-space: clamp(44px, 5vw, 76px); }
 .story h2 { max-width: 28ch; }
 .story-pair, .story-stats {
@@ -85,3 +85,4 @@
   .story-deck { font-size: 2rem; }
   .story .pilot-nav button { gap: 8px; }
 }
+.study-links { display: flex; gap: 12px 24px; flex-wrap: wrap; }

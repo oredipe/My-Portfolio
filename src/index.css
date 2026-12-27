@@ -164,6 +164,7 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 .r-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
 .r-name { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
 .r-role { margin-top: 4px; font-size: 18px; color: var(--accent); font-weight: 550; }
+.r-id { max-width: 460px; }
 .r-contact { font-size: 14px; color: var(--ink-2); text-align: right; display: grid; gap: 2px; }
 .r-sec { margin-top: 22px; }
 .r-h { font-size: 14px; font-weight: 650; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.01em; }
@@ -172,7 +173,7 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 .r-job { padding: 12px 0; border-top: 1px solid var(--rule); }
 .r-job:first-of-type { border-top: 0; padding-top: 0; }
 .r-job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.r-dates { color: var(--ink-2); white-space: nowrap; }
+.r-dates { color: var(--ink-2); text-wrap: balance; }
 .r-place { color: var(--ink-2); font-size: 14px; }
 .r-job ul { margin-top: 6px; display: grid; gap: 3px; }
 .r-job li, .r-pairs li { padding-left: 14px; position: relative; }
@@ -614,11 +615,12 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 
 .dev-phone { width: var(--pw); flex: none; aspect-ratio: 9 / 19.5; padding: calc(var(--pw) * 0.035); background: #111412; border-radius: calc(var(--pw) * 0.16); box-shadow: 0 calc(var(--pw) * 0.12) calc(var(--pw) * 0.2) calc(var(--pw) * -0.08) rgba(20, 30, 25, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1); }
 .dev-phone .shot { border-radius: calc(var(--pw) * 0.13); background: #fff; }
+.stage .dev-phone .refill-screen { object-fit: contain; background: #f8fafc; }
 
 /* laptop with a phone in front */
-.stage-combo { --lw: min(74cqi, 116cqb); --pw: min(21cqi, 34cqb); justify-content: flex-start; }
-.stage-combo .dev-laptop { margin-left: 6cqi; }
-.stage-combo .dev-phone { position: absolute; right: 9cqi; bottom: max(6cqb, 4cqi); }
+.stage-combo { --lw: min(72cqi, 116cqb); --pw: min(21cqi, 34cqb); justify-content: flex-start; }
+.stage-combo .dev-laptop { margin-left: 8cqi; }
+.stage-combo .dev-phone { position: absolute; right: 5cqi; bottom: max(6cqb, 4cqi); }
 /* three phones, the middle one raised */
 .stage-phones-only { --pw: min(25cqi, 38cqb); }
 .stage-phones-only .dev-phone-1 { transform: translateY(-5cqb); }
@@ -807,3 +809,6 @@ td:first-child { font-weight: 550; white-space: nowrap; }
 
 /* Keep focus visible on the dark legacy layouts. */
 :is(.footer, .orbit-hero, .kind-words, .site:has(.orbit-hero, .type-hero) .masthead) { --focus: var(--violet-300); }
+
+#main:focus { outline-offset: -3px; }
+#cs-title, #mw-title, #yby-title { scroll-margin-top: 88px; }

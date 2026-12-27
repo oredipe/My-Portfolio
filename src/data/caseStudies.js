@@ -1,3 +1,7 @@
+import { caseStudies as projects } from './projects.js'
+export { gallery, typeOf } from './projects.js'
+const bySlug = Object.fromEntries(projects.map(project => [project.slug, project]))
+
 // Case study content. Inline text supports **bold** and [label](url).
 // Block types: p, h (decision heading + text), img, imgs (side by side), list, quote, table.
 
@@ -5,21 +9,12 @@ const img = (slug, key, alt, caption) => ({ type: 'img', key: `${slug}/${key}`, 
 
 export const caseStudies = [
   {
-    slug: 'onehealthng',
-    name: 'OneHealthNG',
-    title: 'One design language for a growing health ecosystem',
-    platforms: ['Website', 'Web app', 'Mobile app'],
-    industry: 'Healthtech',
-    years: '2024 – present',
-    featured: true,
-    cover: 'onehealth/app',
-    card: 'Leading design across an online pharmacy, refill and weight-loss programmes, a new mobile app and procurement dashboards, all on one design system.',
-    proof: '$100K raise and ₦1B revenue (team), 35% higher engagement',
+    ...bySlug['onehealthng'],
     intro:
-      "I joined OneHealthNG on contract in 2024 and was promoted to Senior Product Designer in January 2026. I now lead design across the company's website, online pharmacy, refill and weight-loss programmes, its new mobile app and the Pillfinda web dashboards, and I direct a junior designer on the Pillfinda mobile app.",
+      "I joined OneHealthNG on contract in 2024 and was promoted to Senior Product Designer in January 2026. I led design across the company's website, online pharmacy, refill and weight-loss programmes, its new mobile app and the Pillfinda web dashboards, and I direct a junior designer on the Pillfinda mobile app.",
     facts: [
       ['Company', "[OneHealthNG](https://www.onehealthng.com/), Nigeria's online pharmacy and pharmacy benefits manager"],
-      ['My role', 'Product Designer & Webflow Developer (Apr 2024 – Dec 2025), Senior Product Designer (Jan 2026 – present)'],
+      ['My role', 'Product Designer (Apr 2024 – Dec 2025), Senior Product Designer (January 1, 2026 – December 31, 2026)'],
       ['What I owned', 'Main website, online pharmacy store, auto-refill subscription, The Method weight-loss programme, OneHealth mobile app, Pillfinda web dashboards, the design system, five Webflow microsites'],
       ['What I led', 'Pillfinda mobile app, designed by a junior designer under my direction and review'],
       ['Worked with', 'Product managers (who ran research and testing), engineering leadership, marketing'],
@@ -93,16 +88,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'casha-business',
-    name: 'Casha Business',
-    title: 'Banking, payroll and inventory in one app for Nigerian SMEs',
-    platforms: ['Mobile app'],
-    industry: 'Fintech',
-    years: '2026',
-    featured: true,
-    cover: 'casha/hero',
-    card: 'A business banking app that also runs payroll, stock and team roles, designed end to end in two weeks.',
-    proof: 'Full app in two weeks; not launched',
+    ...bySlug['casha-business'],
     intro:
       'As the sole designer, I designed the Casha Business mobile app in two weeks, working from a product requirements document: sign-up and business setup, the home dashboard, payments and transfers, payroll, inventory, team roles, analytics, statements and settings.',
     facts: [
@@ -164,16 +150,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'iwello',
-    name: 'iWello',
-    title: "Affordable healthcare for people who can't afford healthcare",
-    platforms: ['Website', 'Web app', 'Mobile app'],
-    industry: 'Healthtech',
-    years: '2021 – 2024',
-    featured: true,
-    cover: 'iwello/hero-then-now',
-    card: 'Every version of a health platform for low-income Nigerians, from a telemedicine marketplace to a ₦2,000-a-month subscription.',
-    proof: '+40 bookings a week, 10% fewer no-shows',
+    ...bySlug['iwello'],
     intro:
       'I designed every version of iWello, from its 2021 telemedicine marketplace to the ₦2,000-a-month health subscription live today. The users are low-income Nigerians, many with limited literacy, so every screen had to work for someone who has never used a health app.',
     facts: [
@@ -232,22 +209,13 @@ export const caseStudies = [
   },
 
   {
-    slug: 'reelcruit',
-    name: 'Reelcruit',
-    title: 'AI job matching for tech talent and the companies hiring them',
-    platforms: ['Website', 'Web app'],
-    industry: 'Recruitment / AI',
-    years: '2022 – 2024',
-    featured: true,
-    cover: 'reelcruit/audiences',
-    card: 'Five sides of an AI hiring marketplace: website, candidate and employer dashboards, and two admin consoles.',
-    proof: '25% faster hiring, 20% revenue growth',
+    ...bySlug['reelcruit'],
     intro:
-      'As lead designer, I designed all five sides of Reelcruit: the public website, the candidate dashboard, the employer dashboard and two admin consoles. After launch, recruiters found qualified candidates 25% faster and company revenue grew 20% while I led design.',
+      'As the sole Product Designer, I designed all five sides of Reelcruit: the public website, the candidate dashboard, the employer dashboard and two admin consoles. After launch, recruiters found qualified candidates 25% faster and company revenue grew 20% while I led design.',
     facts: [
       ['Company', '[Reelcruit](https://reelcruit.com/), Montréal, Canada'],
-      ['My role', 'Lead Product Designer, contract (Nov 2022 – May 2024)'],
-      ['Worked with', 'Ralph François (founder and Product Manager), Nancy (Head of Design, set direction and reviewed), Kalu (Frontend), Anselme (Backend)'],
+      ['My role', 'Product Designer, contract (Nov 2022 – May 2024)'],
+      ['Worked with', 'Ralph François (founder and Product Manager), Nancy (design direction and review), Kalu (Frontend), Anselme (Backend)'],
       ['Platforms', 'Website and candidate dashboard on desktop and mobile; employer and admin dashboards on desktop'],
       ['Tools', 'Figma'],
     ],
@@ -291,7 +259,7 @@ export const caseStudies = [
             '**25% less time** for recruiters to find qualified candidates.',
             '**30% more time** spent by users engaging with job suggestions and profiles after my redesign, compared with before it.',
             '**20% revenue growth** for Reelcruit over the period I led design. This was a company-wide result that my work contributed to, not one tied to a single design change.',
-            'I also mentored junior designers and ran design-to-development handoffs.',
+            'I worked directly with the Product Manager/Design Director, developers and CEO through handoff.',
           ] },
           { type: 'quote', text: 'You did good on the design, here is our report after analysis… we do not take you for granted, ever.', by: 'Ralph François, Founder' },
         ],
@@ -304,16 +272,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'qshelter',
-    name: 'QShelter',
-    title: 'Making a Nigerian mortgage feel possible',
-    platforms: ['Website', 'Web app'],
-    industry: 'Proptech',
-    years: '2023',
-    featured: false,
-    cover: 'qshelter/dashboard',
-    card: 'A platform that puts buyers, developers, lenders, pension funds and lawyers on one mortgage journey.',
-    proof: 'Live product',
+    ...bySlug['qshelter'],
     intro:
       'I co-designed QShelter, a platform that puts buyers, property developers, mortgage lenders, pension fund administrators and legal experts in one place. I owned the website and web app; my co-designer owned the mobile app.',
     facts: [
@@ -356,16 +315,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'naijafxrates',
-    name: 'NaijaFXRates',
-    title: "A redesign that makes the naira's daily moves readable",
-    platforms: ['Website'],
-    industry: 'Fintech',
-    years: '2023',
-    featured: false,
-    cover: 'naijafx/themes',
-    card: 'A calm rates dashboard in dark and light themes, rebuilt from a site that fell apart on phones.',
-    proof: '75% of traders helped by alerts',
+    ...bySlug['naijafxrates'],
     intro:
       'I redesigned NaijaFXRates, a site that tracks the naira against the dollar, pound and euro. The original site worked, but its table, chart and sign-up form were hard to read and fell apart on phones. My redesign rebuilt it as one calm dashboard in dark and light themes, on desktop and mobile. 75% of traders said its rate alerts helped them make better trading decisions.',
     facts: [
@@ -411,16 +361,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'zygomed',
-    name: 'Zygomed',
-    title: 'An online store for African fashion, beauty and lifestyle',
-    platforms: ['Website', 'Mobile app'],
-    industry: 'E-commerce',
-    years: '2023',
-    featured: false,
-    cover: 'zygomed/landing',
-    card: 'A full shopping experience across web and mobile, from brand browsing to a checkout that shows the full cost.',
-    proof: 'Live store, PM testimonial',
+    ...bySlug['zygomed'],
     intro:
       "As the sole designer, I designed Zygomed's full shopping experience: the storefront, customer account area, booking for beauty appointments and consultations, video and blog pages, and the mobile app.",
     facts: [
@@ -477,16 +418,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'sociall-ai',
-    name: 'Sociall.ai',
-    title: 'A dating app that looks past first impressions',
-    platforms: ['Website', 'Web app'],
-    industry: 'Dating / AI',
-    years: '2022',
-    featured: false,
-    cover: 'sociall/app',
-    card: 'A concept for matching on personality, with an onboarding long enough to be useful and short enough to finish.',
-    proof: 'Concept, not launched',
+    ...bySlug['sociall-ai'],
     intro:
       'As the sole designer, I designed the landing page and the responsive web app for Sociall.ai, a dating product that uses AI and behavioural science to help people get past snap judgments. The product was designed and handed to development but has not launched.',
     facts: [
@@ -531,71 +463,3 @@ export const caseStudies = [
     ],
   },
 ]
-
-export const gallery = [
-  {
-    slug: 'peek',
-    name: 'Peek',
-    platforms: ['Website'],
-    type: 'Websites',
-    role: 'Sole designer',
-    year: 'July 2025',
-    text: "A one-page site for PeekDebug, a macOS debugging app for developers. I designed the website; the app screens shown on it are the client's own. The page opens with the product itself: a real stack trace in the app window, right under the headline, so developers see what they'd get before reading a word of marketing. A short problem section names the pains they already know, then the feature cards show each capability alongside a view of the app.",
-    images: [{ key: 'gallery/peek', alt: 'Peek website: hero with the app window, problem section and feature cards' }],
-  },
-  {
-    slug: 'made4kids',
-    name: 'Made4Kids',
-    platforms: ['Website', 'User dashboard', 'Admin dashboard'],
-    type: 'Websites',
-    role: 'Sole designer',
-    year: 'February 2025',
-    link: 'https://made4kids.netlify.app/',
-    text: "An online store for personalised name labels, stickers and tags for children's things. The home page answers a parent's first question before they browse: will these labels survive? A row of icons shows they're microwave, dishwasher, washer and dryer safe, right under a hero that leads with the benefit. Behind the store, the admin dashboard gives the owner sales, orders, customers and stock at a glance, and customers get their own account area for orders, wish list and delivery addresses.",
-    images: [
-      { key: 'gallery/made4kids', alt: 'Made4Kids home page and Sticky Labels category page' },
-      { key: 'gallery/made4kids-dashboards', alt: 'Made4Kids admin dashboard and customer account page' },
-    ],
-  },
-  {
-    slug: 'greenhand',
-    name: 'Greenhand',
-    platforms: ['Mobile app'],
-    type: 'Mobile apps',
-    role: 'Design exercise',
-    year: 'March 2025',
-    text: "A plant care app that keeps houseplants alive without asking people to know their plant's care needs. Adding a plant is a few plain questions, one per screen: where it lives, how much sun it gets, whether it's potted, and when it was last watered. The app turns the answers into a watering schedule and reminders. Home shows only what needs doing today.",
-    images: [{ key: 'gallery/greenhand', alt: 'Greenhand: home, setup questions, plant added, and plant details' }],
-  },
-  {
-    slug: 'fixiconn',
-    name: 'Fixiconn Socials',
-    platforms: ['Mobile app'],
-    type: 'Mobile apps',
-    role: 'Sole designer of the social module, for Fixiconn',
-    year: '2024',
-    text: "The social side of Fixiconn's super-app: a video feed, profiles, chats and posting. Because it sits inside an app that already holds a wallet, money is part of the conversation. People can send money in a group chat, request it, and send gifts on videos, and it all shows up in the thread like any other message. Creators can also tag products in their posts.",
-    images: [{ key: 'gallery/fixiconn', alt: 'Fixiconn Socials: video feed, profile, group chat with money, send-money sheet, new post' }],
-  },
-  {
-    slug: 'priority-express',
-    name: 'Priority Express',
-    platforms: ['Web app'],
-    type: 'Web apps',
-    role: 'Sole designer, client project, not launched',
-    year: '2025',
-    text: 'A shipping web app for booking and tracking deliveries. Booking is split into short, numbered steps with progress shown down the side. People pick a package size from boxes labelled with exact dimensions, then compare carriers on price, pickup and delivery time. Tracking shows each status update next to a live map, with the dispatch rider one tap away. The client stopped the project before launch.',
-    images: [{ key: 'gallery/priority', alt: 'Priority Express: shipments, tracking, package size and carrier comparison' }],
-  },
-]
-
-// Site tab each case study appears under (a project can be in more than one).
-export const typeOf = (platforms) => {
-  const t = new Set()
-  platforms.forEach((p) => {
-    if (/mobile/i.test(p)) t.add('Mobile apps')
-    else if (/web app|dashboard/i.test(p)) t.add('Web apps')
-    else if (/website/i.test(p)) t.add('Websites')
-  })
-  return [...t]
-}

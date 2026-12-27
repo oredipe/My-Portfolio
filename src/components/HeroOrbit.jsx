@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { caseStudies } from '../data/caseStudies.js'
+import { caseStudies } from '../data/projects.js'
 
 // Black home hero: portrait inside an orbit, the statement over the portrait's fade,
 // and every case study named down the edges as a link (desktop only).

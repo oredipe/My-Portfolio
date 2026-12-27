@@ -1,73 +1,50 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
-import Projects from './pages/Projects.jsx'
-import CaseStudy from './pages/CaseStudy.jsx'
-import About from './pages/About.jsx'
-import Resume from './pages/Resume.jsx'
-import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
+import { independent, selected } from './data/catalogue.js'
 
-const Pilot = import.meta.env.DEV && lazy(() => import('./dev/OneHealthPilot.jsx'))
+const Work = lazy(() => import('./portfolio/Work.jsx'))
+const About = lazy(() => import('./portfolio/Identity.jsx'))
+const Resume = lazy(() => import('./pages/Resume.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const OneHealth = lazy(() => import('./portfolio/OneHealth.jsx'))
+const Casha = lazy(() => import('./portfolio/Casha.jsx'))
+const Story = lazy(() => import('./portfolio/ProjectStory.jsx'))
+const ShortStudy = lazy(() => import('./portfolio/ShortStudy.jsx'))
+const Product = lazy(() => import('./portfolio/founders/Product.jsx'))
 
-const CashaPilot = import.meta.env.DEV && lazy(() => import('./dev/CashaPilot.jsx'))
-
-const Story = import.meta.env.DEV && lazy(() => import('./dev/ProjectStory.jsx'))
-const ShortStudy = import.meta.env.DEV && lazy(() => import('./dev/ShortStudy.jsx'))
-const WorkPilot = import.meta.env.DEV && lazy(() => import('./dev/WorkPilot.jsx'))
-const Identity = import.meta.env.DEV && lazy(() => import('./dev/Identity.jsx'))
-const FounderPilot = import.meta.env.DEV && lazy(() => import('./dev/founders/FounderPilot.jsx'))
-
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
+const studies = { onehealthng: OneHealth, 'casha-business': Casha, reelcruit: Story, iwello: Story }
+const aliases = import.meta.env.DEV && {
+  '/pilot/home': '/', '/pilot/about': '/about', '/pilot/work': '/projects',
+  ...Object.fromEntries(independent.map(slug => ['/pilot/' + slug, '/projects/' + slug])),
+  ...Object.fromEntries(selected.map(({ slug }) => ['/projects/' + slug + '/pilot', '/projects/' + slug])),
 }
 
 export default function App() {
-  const { pathname } = useLocation()
-  if (import.meta.env.DEV && ['/pilot/home', '/pilot/doova', '/pilot/pendoya', '/pilot/workflow'].includes(pathname)) {
-    return <Suspense fallback={null}><FounderPilot key={pathname} /></Suspense>
+  const { pathname, search, hash } = useLocation()
+  if (import.meta.env.DEV && Object.hasOwn(aliases, pathname)) {
+    return <Navigate replace to={{ pathname: aliases[pathname], search, hash }} />
   }
   return (
-    <>
-      <ScrollToTop />
+    <Suspense fallback={null}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          {import.meta.env.DEV && (
-            <Route path="pilot/work" element={<Suspense fallback={null}><WorkPilot /></Suspense>} />
-          )}
-          <Route path="projects" element={<Projects />} />
-          {import.meta.env.DEV && (
-            <Route path="projects/onehealthng/pilot" element={<Suspense fallback={null}><Pilot /></Suspense>} />
-          )}
-          {import.meta.env.DEV && (
-            <Route path="projects/casha-business/pilot" element={<Suspense fallback={null}><CashaPilot /></Suspense>} />
-          )}
-          {import.meta.env.DEV && ['reelcruit', 'iwello'].map(slug => (
-            <Route key={slug} path={`projects/${slug}/pilot`} element={
-              <Suspense fallback={null}><Story key={slug} slug={slug} /></Suspense>
-            } />
-          ))}
-          {import.meta.env.DEV && ['qshelter', 'naijafxrates', 'zygomed', 'sociall-ai'].map(slug => (
-            <Route key={slug} path={`projects/${slug}/pilot`} element={
-              <Suspense fallback={null}><ShortStudy key={slug} slug={slug} /></Suspense>
-            } />
-          ))}
-          <Route path="projects/:slug" element={<CaseStudy />} />
-          {import.meta.env.DEV && (
-            <Route path="pilot/about" element={<Suspense fallback={null}><Identity /></Suspense>} />
-          )}
+          <Route path="projects" element={<Work />} />
+          {selected.map(({ slug }) => {
+            const Study = studies[slug] || ShortStudy
+            return <Route key={slug} path={'projects/' + slug} element={<Study slug={slug} />} />
+          })}
+          {independent.map(slug => <Route key={slug} path={'projects/' + slug} element={<Product view={slug} />} />)}
+          {import.meta.env.DEV && <Route path="pilot/workflow" element={<Product view="workflow" />} />}
           <Route path="about" element={<About />} />
           <Route path="resume" element={<Resume />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </>
+    </Suspense>
   )
 }

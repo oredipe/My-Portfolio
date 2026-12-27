@@ -1,7 +1,7 @@
 import PortfolioHome from './PortfolioHome.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { caseStudies, gallery } from '../data/caseStudies.js'
+import { caseStudies, gallery } from '../data/projects.js'
 import Shot from '../components/Shot.jsx'
 import { Arrow, ArtCluster } from '../components/Art.jsx'
 import Devices from '../components/Devices.jsx'

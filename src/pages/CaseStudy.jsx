@@ -97,7 +97,7 @@ export default function CaseStudy() {
   const next = caseStudies[(i + 1) % caseStudies.length]
 
   // Number the key decisions in order, since they read as a sequence of choices.
-  let n = 0
+  const numbered = c.sections.flatMap(section => section.blocks.filter(block => block.type === 'h'))
 
   return (
     <article className="cs">
@@ -123,7 +123,7 @@ export default function CaseStudy() {
             <h2>{s.heading}</h2>
             {s.blocks.map((b, j) => {
               if (b.type === 'h') {
-                n += 1
+                const n = numbered.indexOf(b) + 1
                 return <Block key={j} b={{ ...b, title: `${n}. ${b.title}` }} />
               }
               return <Block key={j} b={b} />

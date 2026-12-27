@@ -1,4 +1,5 @@
-// Confirmed dates for the development previews. The public CV is separately versioned.
+// The HTML résumé and About page share this history. The downloadable CV is separately versioned.
+export const reelcruitContribution = 'Owned end-to-end product design as the sole Product Designer, collaborating directly with the Product Manager/Design Director, developers and CEO to deliver candidate, employer and administrative experiences for an AI-powered recruitment platform.'
 export const seniorPeriod = 'January 1, 2026 – December 31, 2026'
 export const founderPeriod = 'September 2026 – Present'
 export const seniorEnded = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00')
