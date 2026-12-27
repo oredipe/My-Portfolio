@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.orelan.xyz/sitemap.xml
+Sitemap: https://oredipe.com/sitemap.xml
