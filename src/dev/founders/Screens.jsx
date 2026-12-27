@@ -14,9 +14,26 @@ import merchant from './images/merchant.jpg'
 import clinic from './images/clinic.jpg'
 import vet from './images/vet.jpg'
 import admin from './images/admin.jpg'
-import paw from './images/paw.png'
+import doova from './images/doova.png'
+import pendoya from './images/pendoya.png'
+import viewer from './images/viewer.png'
+import levels from './images/levels.png'
+import onboarding from './images/onboarding.jpg'
+import store from './images/store.jpg'
+import parcels from './images/parcels.jpg'
+import tracking from './images/tracking.jpg'
+import scan from './images/scan.jpg'
+import discovery from './images/discovery.jpg'
 
 const screens = {
+  levels: [levels, 'Retired level screen with early access and experience points', 780, 1688],
+  viewer: [viewer, 'Persistent image viewer with zoom and a close button', 390, 850],
+  onboarding: [onboarding, 'Welcome to Pendoya with a choice to skip the introduction'],
+  store: [store, 'Store categories and products for pets'],
+  parcels: [parcels, 'Home showing separate deliveries for the same order'],
+  tracking: [tracking, 'Parcel progress and delivery code'],
+  scan: [scan, 'Scripted pet screening with an urgency check before upload'],
+  discovery: [discovery, 'Clinic search with locations and available services'],
   task: [task, 'Task detail explaining who pays for accepted work', 693, 1449],
   feed: [feed, 'Task feed with time and pay per task', 688, 1449],
   accepted: [accepted, 'Simulated approval and earnings update', 693, 1449],
@@ -35,11 +52,8 @@ const screens = {
 }
 
 export function Brand({ product }) {
-  return product === 'Doova' ? (
-    <svg className="fp-logo" role="img" aria-label="Doova" viewBox="18 26 166 58">
-      <image href={task} width="693" height="1449" />
-    </svg>
-  ) : <><img className="fp-paw" src={paw} alt="" width="180" height="180" />Pendoya</>
+  return <img className={'fp-logo fp-mark-' + product.toLowerCase()}
+    src={product === 'Doova' ? doova : pendoya} alt={product} />
 }
 
 function Screen({ name, device, eager }) {
@@ -74,7 +88,7 @@ export function Showcase({ variant, names, caption, eager = false }) {
     <figure className="fp-showcase">
       <div className={'fp-stage ' + variant}>
         {names.map(name => <Screen key={name} name={name} eager={eager}
-          device={variant === 'board' ? 'flat' : name === 'summary' ? 'laptop' : 'phone'} />)}
+          device={variant === 'board' ? 'flat' : name === 'summary' || variant.startsWith('desktop') ? 'laptop' : 'phone'} />)}
       </div>
       {caption && <figcaption>{caption} <span>Choose a screen to enlarge ↗</span></figcaption>}
     </figure>

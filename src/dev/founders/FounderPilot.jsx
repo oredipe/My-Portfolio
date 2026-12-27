@@ -1,3 +1,4 @@
+import { Guide, Decisions, Research, Delivery, Release } from './Chapters.jsx'
 import { useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
@@ -87,10 +88,10 @@ const steps = [
 
 function Workflow({ initial = 'doova' }) {
   const [choice, choose] = useState(initial)
-  return <section className="fp-flow" data-surface="dark" aria-labelledby="flow-title">
+  return <section id="workflow" className="fp-flow" data-surface="dark" aria-labelledby="flow-title">
     <div className="container">
       <p className="fp-label">Founder workflow</p>
-      <h2 className="type-h1" id="flow-title">Where AI helps. <em>Where I decide.</em></h2>
+      <h2 tabIndex={-1} className="type-h1" id="flow-title">Where AI helps. <em>Where I decide.</em></h2>
       <p className="fp-lead">I own the product decisions, design and release approvals. AI does substantial drafting, coding and debugging. Choose a product to see how we worked.</p>
       <div className="fp-switch" role="group" aria-label="Workflow example">
         {Object.entries(products).map(([key, product]) => <button key={key} aria-pressed={choice === key} onClick={() => choose(key)}>{product.name}</button>)}
@@ -127,26 +128,29 @@ function Doova() {
     <section className="container fp-section fp-split" id="trust">
       <div>
         <p className="fp-label">The opportunity</p>
-        <h2 className="type-h2">A task costs time <em>and mobile data.</em></h2>
+        <h2 tabIndex={-1} className="type-h2">A task costs time <em>and mobile data.</em></h2>
         <p className="fp-lead">Complaints about joining fees and unpaid rewards made me ask what someone needs to know before spending either. Creators had a different worry. Could they trust the answers?</p>
         <p>I defined the pay and review rules, approved the screens and connected the services. Claude helped draft the specification. Claude Code implemented the flows I tested on staging.</p>
       </div>
       <figure className="fp-count"><strong>130</strong><figcaption>Waitlist registrations by 25 December 2026</figcaption><p>Pre-launch interest. Public sign-up and live payments still await clearance.</p></figure>
     </section>
+    <Decisions />
     <section className="container fp-section" id="roles">
       <p className="fp-label">One platform · Three responsibilities</p>
-      <h2 className="type-h2">Who gets to <em>make the call?</em></h2>
+      <h2 tabIndex={-1} className="type-h2">Who gets to <em>make the call?</em></h2>
       <div className="fp-roles">
         <div><h3>Doer</h3><p>See the pay and time before starting. A rejected submission can go back for a second review.</p></div>
         <div><h3>Creator</h3><p>Set the audience and pay per slot. Choose automatic review for eligible tasks or review each response and flag concerns.</p></div>
         <div><h3>Administration</h3><p>Check tasks before payment, decide disputed responses and reconcile payouts. A flag alone cannot deny someone their pay.</p></div>
       </div>
+      <p className="fp-lead">I gave one account two modes, Earn and Create. A creator can switch from answering a task to writing one, setting questions, choosing an audience and pricing each response.</p>
+      <p>For manual review, I set a 72-hour limit. Unflagged work is then accepted. Staff decide flags, and a doer can request a second review within 48 hours of rejection.</p>
       <Showcase variant="board" names={['review']} caption="A creator can accept a response or flag it for Doova · Staging" />
     </section>
     <section className="fp-payment" id="payment"><div className="container fp-split">
       <div>
         <p className="fp-label">Payment redesign · Staging only</p>
-        <h2 className="type-h2">One project, <em>one payment.</em></h2>
+        <h2 tabIndex={-1} className="type-h2">One project, <em>one payment.</em></h2>
         <p className="fp-lead">After our payment partner questioned the balance model, I chose to sell research per project. Doova takes responsibility for paying doers from its own funds.</p>
         <ol>
           <li><strong>Doova approves the brief.</strong> The creator pays for every slot plus a disclosed 15% service fee.</li>
@@ -158,6 +162,7 @@ function Doova() {
       </div>
       <Showcase variant="pair doova" names={['accepted', 'earnings']} caption="Simulated approval and earnings · No real transfers" />
     </div></section>
+    <Research />
   </>
 }
 
@@ -177,7 +182,7 @@ function Pendoya() {
     <section className="container fp-section fp-split" id="community">
       <div>
         <p className="fp-label">The opportunity</p>
-        <h2 className="type-h2">A conversation <em>between visits.</em></h2>
+        <h2 tabIndex={-1} className="type-h2">A conversation <em>between visits.</em></h2>
         <p className="fp-lead">Could a pet lover join a conversation without owning a pet? Could an owner find tomorrow’s appointment without scrolling past every post?</p>
         <p>I chose a dedicated Home for reminders and put Community in the middle of the navigation. I prioritised public threads and kept private messaging for V2.</p>
         <p>I used ChatGPT to explore trade-offs and directed Codex to implement bounded prototypes. I approved a public sample that stays separate from private care records.</p>
@@ -186,7 +191,7 @@ function Pendoya() {
     </section>
     <section className="container fp-section" id="ecosystem">
       <p className="fp-label">Experience map</p>
-      <h2 className="type-h2">Six experiences. <em>Different permissions.</em></h2>
+      <h2 tabIndex={-1} className="type-h2">Six experiences. <em>Different permissions.</em></h2>
       <p className="fp-lead">The website introduces the service. The app connects an owner to a shop or a clinic. Follow a parcel to operations or a visit to a veterinarian. These are intended handoffs across separate previews.</p>
       <div className="fp-map" role="group" aria-label="Explore the six experiences">
         {surfaces.map(([key, label]) => <button key={key} aria-controls="surface" aria-pressed={selected === key} onClick={() => select(key)}>{label}</button>)}
@@ -201,9 +206,10 @@ function Pendoya() {
         <Showcase key={image} variant={image === 'home' ? 'single pendoya' : 'board'} names={[image]} caption={title + ' experience'} />
       </div>
     </section>
+    <Delivery />
     <section id="grove" className="fp-grove"><div className="container fp-split">
       <div><p className="fp-label">Grove · Visual language</p>
-        <h2 className="type-h2">One familiar <em>way around.</em></h2>
+        <h2 tabIndex={-1} className="type-h2">One familiar <em>way around.</em></h2>
         <p className="fp-lead">I chose plum and peach after comparing coded previews. The paw carries the identity from a phone to the staff navigation rail.</p>
         <p>Plus Jakarta Sans and Inter carry the interface. Peach identifies the selected destination in Ripple navigation. Rust draws attention to creating a post. Text labels keep each action clear.</p>
         <ul>{['#593A62', '#FFAD8C', '#974024', '#F0E6F4'].map(colour => <li key={colour}><span style={{ backgroundColor: colour }} />{colour}</li>)}</ul>
@@ -217,9 +223,10 @@ function PilotPage({ view }) {
   useTitle((products[view]?.name || 'Founder workflow') + ' — Independent products preview')
   return <article className="fp">
     {view === 'workflow' ? <h1 className="container fp-label fp-workflow-heading">Independent Products · Doova Labs Limited</h1> : (
-      <><Opening slug={view} />{view === 'doova' ? <Doova /> : <Pendoya />}</>
+      <><Opening slug={view} /><Guide product={view} />{view === 'doova' ? <Doova /> : <Pendoya />}</>
     )}
     <Workflow initial={products[view] ? view : 'doova'} />
+    {products[view] && <Release product={view} />}
     <nav className="container fp-links fp-end" aria-label="Independent product pilots">
       <Link to="/pilot/home#independent">← Independent Products</Link>
       {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/pilot/' + key}>{name} →</Link>)}
