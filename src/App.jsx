@@ -15,6 +15,7 @@ const CashaPilot = import.meta.env.DEV && lazy(() => import('./dev/CashaPilot.js
 
 const Story = import.meta.env.DEV && lazy(() => import('./dev/ProjectStory.jsx'))
 const ShortStudy = import.meta.env.DEV && lazy(() => import('./dev/ShortStudy.jsx'))
+const FounderPilot = import.meta.env.DEV && lazy(() => import('./dev/founders/FounderPilot.jsx'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,6 +26,10 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  if (import.meta.env.DEV && ['/pilot/home', '/pilot/doova', '/pilot/pendoya', '/pilot/workflow'].includes(pathname)) {
+    return <Suspense fallback={null}><FounderPilot key={pathname} /></Suspense>
+  }
   return (
     <>
       <ScrollToTop />
