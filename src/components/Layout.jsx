@@ -78,19 +78,19 @@ export default function Layout() {
   // Gentle reveal as blocks scroll into view. Runs per page; skipped when people prefer less motion.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const sel = '.folio-reveal, .la-item, .kw-list > li, .w1 > li, .w2-list li, .w3 > li, .w4 > li, .row-list li, .card-grid li, .gallery-item, .figure, .principle, .quotes .quote, .r-job, .next, .about-photo, .timeline li'
-    const els = [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92)
+    const sel = '.folio-reveal, .folio-close, .folio-more, .pilot-next, .pilot section h2, .fp section h2, .contact, .page figure, .la-item, .kw-list > li, .w1 > li, .w2-list li, .w3 > li, .w4 > li, .row-list li, .card-grid li, .gallery-item, .figure, .principle, .quotes .quote, .r-job, .next, .about-photo, .timeline li'
+    const els = document.querySelectorAll(sel)
+    const belowFold = new WeakSet()
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.classList.add('in')
+          if (belowFold.has(e.target)) e.target.classList.add('rv')
           io.unobserve(e.target)
-        }
+        } else if (e.boundingClientRect.top > 0) belowFold.add(e.target)
       }),
       { rootMargin: '0px 0px -8% 0px' },
     )
     els.forEach((el, i) => {
-      el.classList.add('rv')
       el.style.setProperty('--rv', i % 3)
       io.observe(el)
     })

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { products, selected, independent } from '../data/catalogue.js'
 import { gallery, typeOf } from '../data/projects.js'
@@ -32,10 +32,32 @@ function Inspect({ image, original = false }) {
   </>
 }
 
+// Keep native lazy loading and the reserved composition. Reveal each frame
+// independently so a slow phone never holds up a ready laptop.
+function prepareScreens(card) {
+  const controller = new AbortController()
+  for (const image of card.querySelectorAll('.stage img')) {
+    const frame = image.closest('.dev-laptop, .dev-phone')
+    if (!frame) continue
+    const reveal = () => frame.classList.remove('wp-pending')
+    const ready = () => {
+      if (!image.decode) return reveal()
+      image.decode().then(reveal, () => {
+        // A responsive source change can interrupt decoding.
+        if (image.complete && image.naturalWidth) reveal()
+      })
+    }
+    frame.classList.add('wp-pending')
+    image.addEventListener('load', ready, { signal: controller.signal })
+    if (image.complete && image.naturalWidth) ready()
+  }
+  return () => controller.abort()
+}
+
 function Study({ study, eager }) {
   const { slug, name, cover, title, platforms, years, industry } = study
   const health = slug === 'onehealthng'
-  return <li>
+  return <li ref={prepareScreens}>
     <Link to={'/projects/' + slug} aria-label={'View ' + name + ' case study'}>
       <Devices slug={slug} eager={eager} fallback={cover} />
       <h3 className="type-h3">{name} <span aria-hidden="true">↗</span></h3>
@@ -50,11 +72,45 @@ export default function WorkPilot() {
   useTitle('Work')
   const [params, setParams] = useSearchParams()
   const type = filters.find(item => item === params.get('type')) || 'All'
+  // Capture positions only on deliberate filter changes. Reuse the keyed cards
+  // and animate their offsets after React has applied the new grid.
+  const grid = useRef(null)
+  const previous = useRef(null)
+  const cards = () => grid.current.querySelectorAll('.wp-studies > li, .bio-products > article, .wp-extras > li')
+  useLayoutEffect(() => {
+    const before = previous.current
+    previous.current = null
+    if (!before) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (preference.matches) return
+    const styles = getComputedStyle(grid.current)
+    const duration = parseFloat(styles.getPropertyValue('--motion-page'))
+    const easing = styles.getPropertyValue('--motion-in').trim()
+    const animations = []
+    for (const card of cards()) {
+      const old = before.get(card)
+      const box = card.getBoundingClientRect()
+      if (box.top > window.innerHeight || box.bottom < 0) continue
+      const x = old ? old.left - box.left : 0
+      const y = old ? old.top - box.top : 0
+      if (old && !x && !y) continue
+      const start = old && Math.abs(y) < window.innerHeight
+        ? { translate: x + 'px ' + y + 'px' }
+        : { opacity: .65, translate: '0 var(--motion-travel)' }
+      animations.push(card.animate([start, { translate: '0 0', opacity: 1 }], { duration, easing }))
+    }
+    const cancel = () => animations.forEach(animation => animation.cancel())
+    preference.addEventListener('change', cancel)
+    return () => {
+      preference.removeEventListener('change', cancel)
+      cancel()
+    }
+  }, [type])
   const keep = item => type === 'All' || item.type === type || typeOf(item.platforms).includes(type)
   const studies = selected.filter(keep)
   const extras = gallery.filter(keep)
   const visible = independent.filter(slug => keep(products[slug]))
-  return <div className="wp">
+  return <div ref={grid} className="wp">
     <header className="container wp-head">
       <h1 className="type-display">Work<em>.</em></h1>
       <nav aria-label="Work sections">
@@ -67,6 +123,10 @@ export default function WorkPilot() {
       <div className="wp-filter" role="group" aria-label="Filter projects by type">
         {filters.map(item => <button key={item} aria-pressed={type === item}
           onClick={() => {
+            if (type === item) return
+            if (grid.current.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              previous.current = new Map(Array.from(cards(), card => [card, card.getBoundingClientRect()]))
+            }
             const next = new URLSearchParams(params)
             if (item === 'All') next.delete('type')
             else next.set('type', item)

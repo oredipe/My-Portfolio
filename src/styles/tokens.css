@@ -63,6 +63,18 @@
   --shadow-soft: 0 4px 16px rgb(30 18 63 / 8%);
   --quick: 160ms;
   --duration: 280ms;
+  --motion-page: 300ms;
+  --motion-section: 460ms;
+  --motion-hero: 680ms;
+  --motion-stagger: 55ms;
+  --motion-exit: 170ms;
+  --motion-settle: 4800ms;
+  --motion-in: cubic-bezier(.18,.78,.22,1);
+  --motion-out: cubic-bezier(.4,0,1,1);
+  --motion-lift: -3px;
+  --motion-travel: 10px;
+  --motion-press: .985;
+  --motion-detail: 1.012;
   --ease: cubic-bezier(.2,.7,.2,1);
 
   /* Bridge for the existing portfolio layouts. */

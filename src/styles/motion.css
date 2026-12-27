@@ -1,13 +1,88 @@
-/* Page transition: one quiet fade when the route changes */
-.page { animation: page-in var(--duration) var(--ease) both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-/* Gentle scroll reveal, added by script so content is always visible without it */
-.rv { opacity: 0; transform: translateY(18px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease); transition-delay: calc(var(--rv, 0) * 70ms); }
-.rv.in { opacity: 1; transform: none; }
+.motion-sample > * { margin-bottom: 20px; }
 
+@keyframes arrive {
+  from { opacity: .78; translate: 0 var(--motion-travel); }
+}
+@keyframes page-in { from { opacity: .92; } }
+@keyframes drift {
+  35% { translate: .8% -1.2%; }
+  72% { translate: -.45% -.6%; }
+}
+@keyframes underline { from { scale: 0 1; } }
+@keyframes inspect { from { opacity: .6; scale: .985; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has(.site) { scroll-behavior: smooth; }
+  .site:not(.folio) .page { animation: page-in var(--motion-page) var(--ease); }
+  .rv {
+    animation: arrive var(--motion-section) var(--motion-in) calc(var(--rv,0) * var(--motion-stagger)) backwards;
+  }
+  :is(.folio-copy,.motion-sample) > *, .folio-photo img {
+    animation: arrive var(--motion-hero) var(--motion-in) backwards;
+  }
+  :is(.folio-copy,.motion-sample) > :nth-child(2) { animation-delay: var(--motion-stagger); }
+  :is(.folio-copy,.motion-sample) > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
+  .folio-copy .fp-bio, .folio-copy .folio-actions { animation-delay: calc(3 * var(--motion-stagger)); }
+  /* One finite arc. Keep the original SVG transform and portrait crop. */
+  .folio-ribbon { animation: drift var(--motion-settle) ease-in-out; }
+
+  .site :is(.btn,.menu-btn,.contact-pill,.wp-filter button,.fp-map button,.fp-switch button,dialog button),
+  .spec .btn {
+    transition: background-color var(--quick), color var(--quick), scale var(--quick), translate var(--quick) var(--ease);
+  }
+  :is(.btn,.menu-btn,.contact-pill,.wp-filter button,.fp-map button,.fp-switch button,dialog button):active:not(:disabled),
+  :is(.wp-studies a,.folio-project a,.pilot-next):active .stage, .site button[aria-haspopup="dialog"]:active {
+    scale: var(--motion-press);
+  }
+  :is(.wp-studies a,.folio-project a,.pilot-next) .stage,
+  .site button[aria-haspopup="dialog"], .bio-products article a, .pilot-next h2, .contact-email {
+    transition: translate var(--duration) var(--ease), scale var(--quick), color var(--quick);
+  }
+  :is(.wp-studies h3,.wp-image,.btn) span[aria-hidden] {
+    display: inline-block;
+    transition: translate var(--duration) var(--motion-in);
+  }
+  :is(.wp-studies a,.wp-image,.btn):focus-visible span[aria-hidden] { translate: 2px -2px; }
+  :is(.wp-studies a,.folio-project a,.pilot-next):focus-visible .stage { translate: 0 var(--motion-lift); }
+  .pilot-nav a, .fp-guide a { transition: color var(--quick), background-color var(--quick); }
+  .pilot-nav a[aria-current], .fp-map [aria-pressed=true], .fp-switch [aria-pressed=true] {
+    animation: page-in var(--duration) var(--ease);
+  }
+  .fp-end a, .bio-products article a { display: inline-block; transition: translate var(--duration) var(--ease); }
+  .fp-end a:is(:focus-visible,:hover), .bio-products article a:focus-visible { translate: 3px 0; }
+  .folio-actions .btn:is(:hover,:focus-visible) span[aria-hidden] { translate: 0 2px; }
+  .fp-guide a:focus { text-decoration: underline; }
+  .site dialog[open] { animation: inspect var(--duration) var(--motion-in); }
+  .site dialog[open]::backdrop { animation: arrive-backdrop var(--quick); }
+  @keyframes arrive-backdrop { from { opacity: 0; } }
+}
+
+@media screen and (min-width:721px) and (prefers-reduced-motion:no-preference) {
+  .masthead .nav a.is-active { position: relative; border-bottom-color: transparent; }
+  .masthead .nav a.is-active::after {
+    content: ''; position: absolute; inset: auto 0 -2px; height: 2px;
+    background: var(--accent); transform-origin: left; animation: underline var(--duration) var(--ease);
+  }
+}
+@media screen and (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  #site-nav {
+    opacity: 0; translate: 0 -6px; pointer-events: none; visibility: hidden;
+    transition: opacity var(--motion-exit) var(--motion-out), translate var(--motion-exit),
+      display var(--motion-exit) allow-discrete, visibility var(--motion-exit);
+  }
+  #site-nav.is-open { opacity: 1; translate: none; pointer-events: auto; visibility: visible; }
+  @starting-style { #site-nav.is-open { opacity: 0; translate: 0 -6px; } }
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(.btn,.contact-pill,.bio-products article a,.wp-image):hover {
+    translate: 0 var(--motion-lift);
+  }
+  .wp-studies a:hover .stage, .pilot-next:hover h2 { translate: 0 var(--motion-lift); }
+  .wp-image:hover:not(:active) { scale: var(--motion-detail); }
+  :is(.wp-studies a,.wp-image,.btn):hover span[aria-hidden] { translate: 2px -2px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rv { opacity: 1; transform: none; }
   * { scroll-behavior: auto !important; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; }
   .project-card:is(:hover,:focus-visible) img { transform: none; }
 }

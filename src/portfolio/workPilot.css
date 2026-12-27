@@ -22,6 +22,7 @@
 .wp .wp-original { min-height: 32px; font-size: .875rem; }
 /* Use the original fixed device viewports. Only Casha shows whole phone artwork. */
 .wp .stage { aspect-ratio: 1.55; border-radius: var(--radius-card); }
+.wp .stage .wp-pending { opacity: 0; }
 .wp .stage-laptop-only { --lw: 74cqi; }
 .wp .stage-amber { --pw: 21cqi; gap: 5cqi; }
 .wp .stage-amber .dev-phone-0 { transform: translateY(3cqb); }

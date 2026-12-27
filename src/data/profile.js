@@ -40,7 +40,7 @@ const responsibilities = {
 }
 
 export const resume = {
-  summary: 'Senior Product Designer with 5+ years designing healthcare, fintech, commerce and recruitment products in Nigeria and Canada. I lead product design from research through delivery, build shared design systems and mentor designers. As founder of Doova Labs Limited, I also direct AI-assisted software development, testing and releases.',
+  summary: 'Senior Product Designer with 5+ years of experience delivering end-to-end digital products across healthcare, fintech, e-commerce and AI-powered recruitment in Nigeria and Canada. Experienced in product strategy, design leadership, scalable design systems and cross-functional collaboration. As a founder and AI-powered product builder, I bridge design and development, taking products from discovery and concept through implementation, validation and release.',
   experience: [
     {
       company: 'Doova Labs Limited', role: 'Founder & Product Designer',

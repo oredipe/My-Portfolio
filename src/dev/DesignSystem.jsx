@@ -1,12 +1,12 @@
 import Ribbon from '../brand/Ribbon.jsx'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Logo from '../components/Logo.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import './preview.css'
 
 document.title = 'Orelan V2 · Design system'
-const sections = ['Colour', 'Typography', 'Layout', 'Controls', 'Projects']
+const sections = ['Colour', 'Typography', 'Layout', 'Controls', 'Projects', 'Motion']
 const scale = [50,100,200,300,400,500,600,700,800,900,950]
 const supporting = [
   ['midnight','Midnight'], ['porcelain','Porcelain'], ['lavender','Soft Lavender'],
@@ -97,6 +97,11 @@ function Controls() {
 }
 
 export default function DesignSystem() {
+  // The dev specimen mounts after the browser first resolves the fragment.
+  useEffect(() => {
+    if (window.location.hash === '#motion') document.getElementById('motion')?.scrollIntoView()
+  }, [])
+  const [replay, setReplay] = useState(0)
   const [dark, setDark] = useState(false)
   return (
     <div className="spec" data-surface={dark ? 'dark' : 'light'} id="top">
@@ -146,6 +151,14 @@ export default function DesignSystem() {
           <Section index={3}><Controls /></Section>
           <Section index={4}>
             <div className="spec-pair">{caseStudies.slice(0,2).map(project=><ProjectCard key={project.slug} project={project} />)}</div>
+          </Section>
+          <Section index={5}>
+            <div key={replay} className="motion-sample">
+              <p className="type-h3">A little movement, <em>then stillness.</em></p>
+              <p className="type-large">160 ms feedback · 280 ms hover · 300 ms page · 460 ms reveal · 680 ms entrance</p>
+              <p>55 ms between lines. With reduced motion, the final state appears immediately.</p>
+            </div>
+            <button className="btn" onClick={() => setReplay(n => n + 1)}>Replay entrance <span aria-hidden="true">↗</span></button>
           </Section>
         </main>
         <footer><a href="/" className="text-link">View portfolio ↗</a><a href="#top" className="text-link">Back to top ↑</a></footer>

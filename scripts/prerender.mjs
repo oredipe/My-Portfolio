@@ -67,7 +67,7 @@ for (const [route, m] of Object.entries(routes)) {
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${image}`)
   out = out.replace('</head>', routeHints(route) + '\n  </head>')
   if (route === '/') out = out.replace('</head>', '<link rel="preload" as="image" href="/images/olanrewaju-dark.webp" />\n  </head>')
-  if (route === '/projects' || route.startsWith('/projects/')) {
+  if (route === '/' || route === '/projects' || route.startsWith('/projects/')) {
     out = out.replace('</head>', heroFonts + '\n  </head>')
   }
   if (route === '/') {
