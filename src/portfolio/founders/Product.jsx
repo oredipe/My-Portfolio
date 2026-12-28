@@ -1,3 +1,4 @@
+import { InlineArrow } from '../../components/Art.jsx'
 import { founderPeriod } from '../experience.js'
 import { Guide, Decisions, Research, Delivery, Release } from './Chapters.jsx'
 import { useState } from 'react'
@@ -160,8 +161,8 @@ export default function Product({ view }) {
     <Workflow initial={products[view] ? view : 'doova'} />
     {products[view] && <Release product={view} />}
     {products[view] ? <ProjectNavigation slug={view} /> : <nav className="container fp-links fp-end" aria-label="Independent products">
-      <Link to="/projects#independent">← Independent Products</Link>
-      {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/projects/' + key}>{name} →</Link>)}
+      <Link to="/projects#independent"><InlineArrow direction="left" /> Independent Products</Link>
+      {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/projects/' + key}>{name} <InlineArrow /></Link>)}
     </nav>}
   </article>
 }

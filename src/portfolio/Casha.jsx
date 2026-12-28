@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
@@ -113,9 +114,9 @@ function Viewer({ start, children }) {
       }}>{children}</button>
       <dialog className="casha-dialog" ref={dialog} aria-label="Casha Business screens">
         <div className="casha-tools">
-          <button onClick={() => select((index + screens.length - 1) % screens.length)} aria-label="Previous screen">←</button>
+          <button onClick={() => select((index + screens.length - 1) % screens.length)} aria-label="Previous screen"><InlineArrow direction="left" /></button>
           <span aria-live="polite">{name}</span>
-          <button onClick={() => select((index + 1) % screens.length)} aria-label="Next screen">→</button>
+          <button onClick={() => select((index + 1) % screens.length)} aria-label="Next screen"><InlineArrow /></button>
           <button onClick={() => setZoom(!zoom)}>{zoom ? 'Fit' : 'Zoom'}</button>
           <button onClick={() => dialog.current.close()}>Close ×</button>
         </div>
@@ -143,8 +144,8 @@ function Cover() {
         <Devices slug="casha-business" />
       </div>
       <div className="casha-actions">
-        <a href="#overview">Read the story ↓</a>
-        <Viewer start={1}>Explore screens ↗</Viewer>
+        <a href="#overview">Read the story <InlineArrow direction="down" /></a>
+        <Viewer start={1}>Explore screens <InlineArrow direction="up-right" /></Viewer>
       </div>
     </header>
   )
@@ -156,7 +157,7 @@ function TaskMap() {
       <p className="pilot-lead">I gave Payroll and Inventory their own tabs alongside everyday banking. An owner could go straight to a pay run or a stock warning without opening a general tools menu.</p>
       <div className="casha-split">
         <figure>
-          <Viewer start={0}><Shot k="mock/casha-0" alt={screens[0][2]} /><span>Enlarge Home ↗</span></Viewer>
+          <Viewer start={0}><Shot k="mock/casha-0" alt={screens[0][2]} /><span>Enlarge Home <InlineArrow direction="up-right" /></span></Viewer>
         </figure>
         <div>
           <p className="pilot-tag">Retrospective task map</p>
@@ -179,7 +180,7 @@ function ScreenBoard({ index }) {
   const [key, title, alt] = screens[index]
   return (
     <figure className="casha-board">
-      <Viewer start={index}><Shot k={key} alt={alt} /><span>Enlarge {title} ↗</span></Viewer>
+      <Viewer start={index}><Shot k={key} alt={alt} /><span>Enlarge {title} <InlineArrow direction="up-right" /></span></Viewer>
     </figure>
   )
 }
@@ -191,7 +192,7 @@ function Inventory() {
       <h3 className="casha-sub">From a stock warning to an update</h3>
       <div className="casha-split">
         <figure>
-          <Viewer start={2}><Shot k="mock/casha-2" alt={screens[2][2]} /><span>Enlarge Inventory ↗</span></Viewer>
+          <Viewer start={2}><Shot k="mock/casha-2" alt={screens[2][2]} /><span>Enlarge Inventory <InlineArrow direction="up-right" /></span></Viewer>
         </figure>
         <div>
           <p className="casha-question">What needs <em>restocking?</em></p>
@@ -252,10 +253,10 @@ function Handoff() {
       <div className="casha-process">
         <p className="pilot-tag">Retrospective summary of my work</p>
         <ol>
-          <li>Research owners’ needs</li>
-          <li>Write requirements and user documentation</li>
-          <li>Design the flows and prototype the interface</li>
-          <li>Present, revise and hand off</li>
+          <li><InlineArrow />Research owners’ needs</li>
+          <li><InlineArrow />Write requirements and user documentation</li>
+          <li><InlineArrow />Design the flows and prototype the interface</li>
+          <li><InlineArrow />Present, revise and hand off</li>
         </ol>
       </div>
       <h3>Review with the product manager and client</h3>
@@ -291,7 +292,7 @@ function NextProject() {
       {() => <>
         <div>
           <p className="pilot-tag">Next project &nbsp; / &nbsp; Healthtech</p>
-          <h2 className="type-h2">iWello →</h2>
+          <h2 className="type-h2">iWello <InlineArrow /></h2>
           <p className="pilot-lead">From telemedicine appointments to a health subscription for low-income Nigerians.</p>
         </div>
         <div className="folio-images" aria-hidden="true"><Devices slug="iwello" /></div>
@@ -309,14 +310,14 @@ function Experiences() {
           <p className="pilot-text">I put the monthly total, employee count and last run date above the employee list. “Run Payroll” opens a review step where the owner can check the recipients and amounts before money moves.</p>
         </div>
         <figure>
-          <Viewer start={1}><Shot k="mock/casha-1" alt={screens[1][2]} /><span>Enlarge Payroll ↗</span></Viewer>
+          <Viewer start={1}><Shot k="mock/casha-1" alt={screens[1][2]} /><span>Enlarge Payroll <InlineArrow direction="up-right" /></span></Viewer>
         </figure>
       </div>
       <div className="casha-sequence">
         <h3>From confirmation to payslips</h3>
         <p className="pilot-text">I used different action labels at each step. “Confirm and Pay” names the commitment. After payment, “Download All Payslips” gives the owner a record of the run.</p>
         <figure>
-          <Viewer start={3}><Shot k="casha/payroll" alt={screens[3][2]} /><span>Enlarge payroll sequence ↗</span></Viewer>
+          <Viewer start={3}><Shot k="casha/payroll" alt={screens[3][2]} /><span>Enlarge payroll sequence <InlineArrow direction="up-right" /></span></Viewer>
         </figure>
         <ol>
           <li><strong>01 &nbsp; Confirm</strong>Check the total and individual amounts. Pay or cancel.</li>
@@ -357,9 +358,9 @@ export default function CashaPilot() {
               <div><h3>Managing stock</h3><p>A purchase appears in the account, but the transaction alone can’t tell an owner what is left on the shelf. I wanted stock levels to be easy to reach from the same app.</p></div>
             </div>
             <div className="casha-trace">
-              <p className="pilot-tag">Retrospective map &nbsp; / &nbsp; Need → requirement → design</p>
-              <ol><li>Pay the team</li><li>Check amounts before paying</li><li>Recipient list and total</li></ol>
-              <ol><li>Replenish stock</li><li>Find items needing attention</li><li>Alert and item-level update</li></ol>
+              <p className="pilot-tag">Retrospective map &nbsp; / &nbsp; Need <InlineArrow /> requirement <InlineArrow /> design</p>
+              <ol><li>Pay the team</li><li><InlineArrow />Check amounts before paying</li><li><InlineArrow />Recipient list and total</li></ol>
+              <ol><li>Replenish stock</li><li><InlineArrow />Find items needing attention</li><li><InlineArrow />Alert and item-level update</li></ol>
             </div>
           </Chapter>
           <Chapter number={3} title="Turning the brief into requirements">

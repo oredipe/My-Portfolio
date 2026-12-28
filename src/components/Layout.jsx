@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { profile } from '../data/contact.js'
-import { ArtCluster } from './Art.jsx'
+import { ArtCluster, InlineArrow } from './Art.jsx'
 import Logo from './Logo.jsx'
 import { Seal } from '../brand/Owl.jsx'
 
@@ -56,7 +56,7 @@ function Masthead() {
             </NavLink>
           ))}
         </nav>
-        <NavLink to="/contact" className={({ isActive }) => `contact-pill${isActive ? ' is-active' : ''}`}>Contact</NavLink>
+        <NavLink to="/contact" className={({ isActive }) => `contact-pill${isActive ? ' is-active' : ''}`}>Contact<InlineArrow direction="up-right" /></NavLink>
       </div>
     </header>
   )
@@ -132,7 +132,7 @@ export default function Layout() {
             <div className="folio-close">
               <h2 className="type-h1">Have something <em>meaningful</em> to build?</h2>
               <p className="type-large">I'm open to senior product design opportunities and meaningful collaborations.</p>
-              <Link className="btn" to="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
+              <Link className="btn" to="/contact">Get in touch <span aria-hidden="true"><InlineArrow direction="up-right" /></span></Link>
             </div>
           ) : <p className="footer-lead">
             Hiring a product designer, or have a product that needs one?{' '}

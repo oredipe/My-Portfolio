@@ -1,20 +1,24 @@
 // Line motifs drawn from adire, the Yoruba resist-dyed cloth: concentric circles,
 // dotted grids, parallel waves and combs. Kept faint so they read as texture.
 
-export function Arrow({ size = 18 }) {
+const angles = { right: 0, left: 180, down: 90, up: -90 }
+
+export function Arrow({ size = 18, direction = 'right', className }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {direction === 'up-right'
+        ? <path d="M4 20 20 4M7 4h13v13" />
+        : <path transform={`rotate(${angles[direction]} 12 12)`} d="M5 12h14M13 6l6 6-6 6" />}
     </svg>
   )
 }
 
+export function InlineArrow({ direction }) {
+  return <Arrow className="inline-arrow" direction={direction} size="1em" />
+}
+
 export function BackArrow({ size = 18 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  )
+  return <Arrow direction="left" size={size} />
 }
 
 function Rings({ x, y, r = 34, rings = 4, dot = true }) {

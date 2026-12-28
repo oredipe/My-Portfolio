@@ -1,3 +1,4 @@
+import { InlineArrow } from '../../components/Art.jsx'
 import { Link } from 'react-router-dom'
 import { products } from '../../data/catalogue.js'
 import { Brand, Showcase } from './Screens.jsx'
@@ -5,9 +6,9 @@ import './founders.css'
 
 export function Destinations({ product, slug }) {
   return <div className="fp-links">
-    {slug && <Link className="btn" to={'/projects/' + slug} aria-label={'View ' + product.name + ' case study'}>View case study →</Link>}
-    <a href={product.site} aria-label={product.name + ' website'}>Website ↗</a>
-    {product.demo && <a href={product.demo}>Sample app ↗</a>}
+    {slug && <Link className="btn" to={'/projects/' + slug} aria-label={'View ' + product.name + ' case study'}>View case study <InlineArrow /></Link>}
+    <a href={product.site} aria-label={product.name + ' website'}>Website <InlineArrow direction="up-right" /></a>
+    {product.demo && <a href={product.demo}>Sample app <InlineArrow direction="up-right" /></a>}
   </div>
 }
 
@@ -30,6 +31,6 @@ export function Independent() {
         </article>
       ))}
     </div>
-    <Link className="text-link fp-more" to="/projects/doova#workflow">How I work with AI →</Link>
+    <Link className="text-link fp-more" to="/projects/doova#workflow">How I work with AI <InlineArrow /></Link>
   </div></section>
 }

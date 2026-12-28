@@ -1,3 +1,4 @@
+import { InlineArrow } from './Art.jsx'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/projects.js'
 
@@ -61,7 +62,7 @@ export default function HeroOrbit() {
         </div>
       </div>
 
-      <p className="oh-foot oh-foot-left" aria-hidden="true">2021 → now</p>
+      <p className="oh-foot oh-foot-left" aria-hidden="true">2021 <InlineArrow /> now</p>
       <p className="oh-foot oh-foot-right">Open to senior roles, remote</p>
     </section>
   )

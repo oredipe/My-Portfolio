@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { Link } from 'react-router-dom'
 import { Seal } from '../brand/Owl.jsx'
 import { experience, founderPeriod, seniorEnded } from './experience.js'
@@ -25,7 +26,7 @@ function Experience() {
           </p>)}
           </div>
           <div><h3 className="type-h3">{company}</h3><p>{role}</p><small>{arrangement}</small></div>
-          <div><p>{story}</p>{slug && <Link to={'/projects/' + slug}>Explore {company} →</Link>}</div>
+          <div><p>{story}</p>{slug && <Link to={'/projects/' + slug}>Explore {company} <InlineArrow /></Link>}</div>
         </li>
       ))}
     </ol>
@@ -54,7 +55,7 @@ function Practice() {
       <li key={title}>
         <span className="bio-index" aria-hidden="true">0{i + 1}</span>
         <h3 className="type-h3">{title}</h3>
-        <div><p>{story}</p><small>{tools}</small><Link to={url}>See the work at {label} →</Link></div>
+        <div><p>{story}</p><small>{tools}</small><Link to={url}>See the work at {label} <InlineArrow /></Link></div>
       </li>)}</ol>
     <details>
       <summary>What I configure and what AI helps me build</summary>
@@ -62,7 +63,7 @@ function Practice() {
         <p><strong>My operating decisions</strong>I define the task, the context and what must stay unchanged. I manage release branches, staging and production on Vercel, DNS on Cloudflare and checks for email and phone verification.</p>
         <p><strong>Inside the products</strong>I direct AI-assisted implementation with Next.js, Expo and Supabase. I check the behaviour of service connections, database rules and authentication flows. Pendoya’s private records and authentication are still in development.</p>
       </div>
-      <Link to="/projects/doova#workflow">Follow my AI workflow →</Link>
+      <Link to="/projects/doova#workflow">Follow my AI workflow <InlineArrow /></Link>
     </details>
   </section>
 }
@@ -77,7 +78,7 @@ export default function Identity() {
         <h1 className="type-display">Olanrewaju <em>Oredipe</em></h1>
         <p className="bio-role">Senior Product Designer <span>&amp; AI-Powered Product Builder</span></p>
         <p className="bio-lead">For over five years, I’ve designed products for people booking a doctor, running a business or looking for work. I lead design teams and build products of my own.</p>
-        <nav aria-label="About me"><a href="#experience">Experience ↓</a><a href="#founder">Founder work ↓</a><a href="#practice">Capabilities ↓</a></nav>
+        <nav aria-label="About me"><a href="#experience">Experience <InlineArrow direction="down" /></a><a href="#founder">Founder work <InlineArrow direction="down" /></a><a href="#practice">Capabilities <InlineArrow direction="down" /></a></nav>
       </div>
       <figure><img src="/images/olanrewaju-about-colour.webp" width="960" height="1200" alt="Olanrewaju Oredipe" /><Seal size={116} /></figure>
     </header>
@@ -97,7 +98,7 @@ export default function Identity() {
     <section className="bio-close bio-section" aria-label="Colleague feedback and contact">
       <div className="container">
         <figure><blockquote>“{quote.q}”</blockquote><figcaption>{quote.by}</figcaption></figure>
-        <div><Link to="/contact" className="btn">Get in touch →</Link><Link to="/resume">View résumé</Link></div>
+        <div><Link to="/contact" className="btn">Get in touch <InlineArrow /></Link><Link to="/resume">View résumé</Link></div>
       </div>
     </section>
   </article>

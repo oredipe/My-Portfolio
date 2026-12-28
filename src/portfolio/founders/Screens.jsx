@@ -1,3 +1,4 @@
+import { InlineArrow } from '../../components/Art.jsx'
 import { useRef, useState } from 'react'
 import task from '../../dev/founders/images/task-detail.png'
 import feed from '../../dev/founders/images/tasks.png'
@@ -103,7 +104,7 @@ export function Showcase({ variant, names, caption, eager = false }) {
         {names.map(name => <Screen key={name} name={name} eager={eager}
           device={variant === 'board' ? 'flat' : name === 'summary' || variant.startsWith('desktop') ? 'laptop' : 'phone'} />)}
       </div>
-      {caption && <figcaption>{caption} <span>Choose a screen to enlarge ↗</span></figcaption>}
+      {caption && <figcaption>{caption} <span>Choose a screen to enlarge <InlineArrow direction="up-right" /></span></figcaption>}
     </figure>
   )
 }

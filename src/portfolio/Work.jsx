@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { StudyLink } from './ProjectNavigation.jsx'
@@ -19,7 +20,7 @@ function Inspect({ image, original = false }) {
   return <>
     <button className={original ? 'wp-original' : 'wp-image'} aria-haspopup="dialog"
       aria-label={'Enlarge ' + image.alt} onClick={() => dialog.current.showModal()}>
-      {original ? 'Original refill artwork ↗' : <><Shot k={image.key} alt={image.alt} /><span aria-hidden="true">↗</span></>}
+      {original ? <>Original refill artwork <InlineArrow direction="up-right" /></> : <><Shot k={image.key} alt={image.alt} /><span aria-hidden="true"><InlineArrow direction="up-right" /></span></>}
     </button>
     <dialog aria-label={image.alt} ref={dialog} onClose={() => setZoomed(false)}>
       <form method="dialog">
@@ -61,7 +62,7 @@ function Study({ study, eager }) {
   return <li ref={prepareScreens}>
     <StudyLink slug={slug} aria-label={'View ' + name + ' case study'}>
       <Devices slug={slug} eager={eager} fallback={cover} />
-      <h3 className="type-h3">{name} <span aria-hidden="true">↗</span></h3>
+      <h3 className="type-h3">{name} <span aria-hidden="true"><InlineArrow direction="up-right" /></span></h3>
       <p className="type-large">{title}</p>
       <p className="wp-meta">{platforms.join(', ')}. {industry}, {health ? '2024 – 2026' : years}.</p>
     </StudyLink>
@@ -115,9 +116,9 @@ export default function WorkPilot() {
     <header className="container wp-head">
       <h1 className="type-display">Work<em>.</em></h1>
       <nav aria-label="Work sections">
-        <a href="#selected">Selected Work ↓</a>
-        <a href="#independent">Independent Products ↓</a>
-        <a href="#more-work">More Work ↓</a>
+        <a href="#selected">Selected Work <InlineArrow direction="down" /></a>
+        <a href="#independent">Independent Products <InlineArrow direction="down" /></a>
+        <a href="#more-work">More Work <InlineArrow direction="down" /></a>
       </nav>
     </header>
     <div className="container">
@@ -155,7 +156,7 @@ export default function WorkPilot() {
         <h3 className="type-h3">{g.name}</h3>
         <p className="wp-meta">{g.platforms.join(', ')}. {g.role}, {g.year}.</p>
         <p>{g.text}</p>
-        {g.link && <a href={g.link} target="_blank" rel="noreferrer">Visit the live site ↗</a>}
+        {g.link && <a href={g.link} target="_blank" rel="noreferrer">Visit the live site <InlineArrow direction="up-right" /></a>}
       </li>)}</ul>
     </section>
   </div>

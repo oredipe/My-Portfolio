@@ -1,3 +1,5 @@
+.inline-arrow { display: inline-block; vertical-align: -0.14em; flex: none; }
+
 .btn {
   display: inline-flex;
   gap: var(--space-2);

@@ -12,7 +12,8 @@
 .folio .logo-owl .owl-line { stroke: var(--violet-400); }
 .folio .nav a:hover { color: var(--accent); }
 .folio :is(.contact-pill,.menu-btn,.folio-actions .btn-quiet) { border-color: var(--amethyst); color: var(--porcelain); }
-.folio .contact-pill::after { content: ' ↗'; margin-left: 8px; }
+.contact-pill .inline-arrow { display: none; }
+.folio .contact-pill .inline-arrow { display: inline-block; margin-left: 8px; }
 .folio :is(.contact-pill,.menu-btn,.folio-actions .btn-quiet):hover { background: var(--lavender); color: var(--midnight); }
 .folio .skip:focus { outline-color: var(--violet-300); }
 @media (prefers-reduced-motion: no-preference) {

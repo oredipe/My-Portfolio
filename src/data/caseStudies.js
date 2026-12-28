@@ -154,7 +154,7 @@ export const caseStudies = [
     intro:
       'I designed every version of iWello, from its 2021 telemedicine marketplace to the ₦2,000-a-month health subscription live today. The users are low-income Nigerians, many with limited literacy, so every screen had to work for someone who has never used a health app.',
     facts: [
-      ['Company', '[iWello](https://iwello.org/), digital healthcare for low-income communities'],
+      ['Company', 'iWello, digital healthcare for low-income communities'],
       ['My role', 'Product Designer, part-time (Nov 2021 – Mar 2024); design consultant (2025)'],
       ['What I owned', 'All iWello design: website, patient, doctor and pharmacist web apps, mobile app, and the current subscription site'],
       ['Worked with', 'Chidinma (Product Manager), Tayo Akosile (Frontend), Ben (Backend), Ismail (founder)'],
@@ -197,7 +197,7 @@ export const caseStudies = [
           { type: 'list', items: [
             '**+40 appointment bookings a week** after the 2021 designs launched.',
             '**10% fewer no-shows** with the automated booking tool, also after the 2021 launch.',
-            '**Company results today:** iWello reports 20,000+ community members served, 50+ outreaches, a 40% average cut in out-of-pocket spending and a 90% satisfaction rate ([iwello.org](https://iwello.org/)). These are company-wide results that my design supports, not design metrics on their own.',
+            '**Company results today:** iWello reports 20,000+ community members served, 50+ outreaches, a 40% average cut in out-of-pocket spending and a 90% satisfaction rate (iwello.org). These are company-wide results that my design supports, not design metrics on their own.',
           ] },
         ],
       },
@@ -319,7 +319,7 @@ export const caseStudies = [
     intro:
       'I redesigned NaijaFXRates, a site that tracks the naira against the dollar, pound and euro. The original site worked, but its table, chart and sign-up form were hard to read and fell apart on phones. My redesign rebuilt it as one calm dashboard in dark and light themes, on desktop and mobile. 75% of traders said its rate alerts helped them make better trading decisions.',
     facts: [
-      ['Client', 'Canary Point, [naijafxrates.com](https://naijafxrates.com/)'],
+      ['Client', 'Canary Point, naijafxrates.com'],
       ['My role', 'Product Designer, full redesign of the website'],
       ['Worked with', 'Kalu (Backend Developer)'],
       ['Date', '2023'],
@@ -365,7 +365,7 @@ export const caseStudies = [
     intro:
       "As the sole designer, I designed Zygomed's full shopping experience: the storefront, customer account area, booking for beauty appointments and consultations, video and blog pages, and the mobile app.",
     facts: [
-      ['Client', 'Dr. Emilia, Zygomed ([shop.zygomedltd.com](https://shop.zygomedltd.com/))'],
+      ['Client', 'Dr. Emilia, Zygomed (shop.zygomedltd.com)'],
       ['My role', 'Sole Product Designer, web (desktop and mobile) and mobile app'],
       ['Worked with', 'Tolu Araba (Product Manager, who also represented the client), Allen (Frontend), Michael (Backend)'],
       ['Date', 'September 2023'],

@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
 import { caseStudies } from '../data/caseStudies.js'
@@ -87,7 +88,7 @@ export default function ShortStudy({ slug }) {
         {next => <>
           <div>
             <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry || 'Independent product'}</p>
-            <h2 className="type-h2">{next.name} →</h2>
+            <h2 className="type-h2">{next.name} <InlineArrow /></h2>
           </div>
           <p className="pilot-lead">{next.title || next.description}</p>
         </>}

@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { seniorPeriod } from './experience.js'
 import { useEffect, useRef, useState } from 'react'
 import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
@@ -107,7 +108,7 @@ function Exhibit({ name, alt, caption }) {
     <figure>
       <button aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
         <img src={src} width={width} height={height} alt={alt} decoding="async" loading="lazy" />
-        <span>Enlarge {caption} ↗</span>
+        <span>Enlarge {caption} <InlineArrow direction="up-right" /></span>
       </button>
       <dialog ref={dialog} aria-label={alt} style={{ '--screen-width': width + 'px' }}>
         <button onClick={() => dialog.current.close()}>Close ×</button>
@@ -127,7 +128,7 @@ function Cover() {
           <h1>OneHealthNG</h1>
           <p className="pilot-deck">One design language for <em>connected care.</em></p>
           <p className="pilot-scope">As Senior Product Designer, I led web and mobile design across the online pharmacy, patient app and pharmacy tools. I also directed design for PillFinda mobile.</p>
-          <a href="#overview">Explore the case study <span aria-hidden="true">↓</span></a>
+          <a href="#overview">Explore the case study <span aria-hidden="true"><InlineArrow direction="down" /></span></a>
         </div>
         <div className="folio-images" role="img" aria-label="OneHealthNG pharmacy dashboard and mobile refills">
           <Devices slug="onehealthng" eager />
@@ -248,7 +249,7 @@ function Products() {
       </div>
       <div className="pilot-flow">
         <p className="pilot-tag">Retrospective diagram &nbsp; / &nbsp; Prescription ordering</p>
-        <ol><li>Upload a prescription</li><li>Review the populated cart</li><li>Choose auto-refill by item</li></ol>
+        <ol><li>Upload a prescription</li><li><InlineArrow />Review the populated cart</li><li><InlineArrow />Choose auto-refill by item</li></ol>
       </div>
       <Refills />
       <div className="pilot-unit" id="method">
@@ -275,7 +276,7 @@ function Products() {
         <h3 className="pilot-sub">Five Webflow sites</h3>
         <p className="pilot-lead">I took these sites from design through implementation. The whitepaper translated company research into a web publication. Other briefs called for a purchase decision, a partnership introduction or an assessment.</p>
         <dl className="pilot-sites">
-          {sites.map(([link, purpose]) => <div key={link}><dt><RichText text={link} /> ↗</dt><dd>{purpose}</dd></div>)}
+          {sites.map(([link, purpose]) => <div key={link}><dt><RichText text={link} /> <InlineArrow direction="up-right" /></dt><dd>{purpose}</dd></div>)}
         </dl>
       </div>
     </Chapter>
@@ -311,10 +312,10 @@ function Closing() {
       <h3>What I’d measure next</h3>
       <p>I’d track adoption of shared components and the time from design to handoff. For OneHealth mobile, I’d follow installs, first orders and refill sign-ups to understand how many people moved from trying the app to arranging repeat care.</p>
       <div className="pilot-links">
-        <a href="https://www.onehealthng.com/">OneHealthNG ↗</a>
-        <a href="https://apps.apple.com/ng/app/onehealthng-online-pharmacy/id6443616382">App Store ↗</a>
-        <a href="https://onehealthng-whitepaper.webflow.io/">Whitepaper ↗</a>
-        <a href="#overview">Back to overview ↑</a>
+        <a href="https://www.onehealthng.com/">OneHealthNG <InlineArrow direction="up-right" /></a>
+        <a href="https://apps.apple.com/ng/app/onehealthng-online-pharmacy/id6443616382">App Store <InlineArrow direction="up-right" /></a>
+        <a href="https://onehealthng-whitepaper.webflow.io/">Whitepaper <InlineArrow direction="up-right" /></a>
+        <a href="#overview">Back to overview <InlineArrow direction="up" /></a>
       </div>
     </Chapter>
   )
@@ -326,7 +327,7 @@ function NextProject() {
       {() => <>
         <div>
           <p className="pilot-tag">Next project &nbsp; / &nbsp; Fintech</p>
-          <h2 className="type-h2">Casha Business ↗</h2>
+          <h2 className="type-h2">Casha Business <InlineArrow direction="up-right" /></h2>
           <p className="pilot-lead">Banking, payroll and inventory for Nigerian businesses.</p>
         </div>
         <div className="folio-images">

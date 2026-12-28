@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import Ribbon from '../brand/Ribbon.jsx'
 import { useEffect, useState } from 'react'
 import Logo from '../components/Logo.jsx'
@@ -61,7 +62,7 @@ function Palette() {
         {['light','dark'].map(mode => <div key={mode} data-surface={mode} className="spec-surface">
           <h3 className="type-h3">{mode === 'light' ? 'Porcelain' : 'Midnight'}</h3>
           <p className="type-small">Secondary text · {value('secondary-' + mode)}</p>
-          <a className="text-link" href="#controls">Explore controls ↓</a>
+          <a className="text-link" href="#controls">Explore controls <InlineArrow direction="down" /></a>
         </div>)}
       </div>
     </>
@@ -83,7 +84,7 @@ function Controls() {
             {['Primary','Secondary','Tertiary'].map((label,i) =>
               <button key={label} type="button" className={['btn','btn btn-quiet','btn btn-text'][i]}
                 data-state={state.toLowerCase()} disabled={state === 'Disabled'}
-                onClick={() => { window.location.hash = 'projects' }}>{label} ↓</button>)}
+                onClick={() => { window.location.hash = 'projects' }}>{label} <InlineArrow direction="down" /></button>)}
           </div>
           <hr className="divider" />
           <div className="spec-buttons">
@@ -158,10 +159,10 @@ export default function DesignSystem() {
               <p className="type-large">160 ms feedback · 280 ms hover · 300 ms page · 460 ms reveal · 680 ms entrance</p>
               <p>55 ms between lines. With reduced motion, the final state appears immediately.</p>
             </div>
-            <button className="btn" onClick={() => setReplay(n => n + 1)}>Replay entrance <span aria-hidden="true">↗</span></button>
+            <button className="btn" onClick={() => setReplay(n => n + 1)}>Replay entrance <span aria-hidden="true"><InlineArrow direction="up-right" /></span></button>
           </Section>
         </main>
-        <footer><a href="/" className="text-link">View portfolio ↗</a><a href="#top" className="text-link">Back to top ↑</a></footer>
+        <footer><a href="/" className="text-link">View portfolio <InlineArrow direction="up-right" /></a><a href="#top" className="text-link">Back to top <InlineArrow direction="up" /></a></footer>
       </div>
     </div>
   )

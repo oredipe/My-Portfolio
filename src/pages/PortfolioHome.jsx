@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { Independent } from '../portfolio/founders/Independent.jsx'
 import { seniorEnded } from '../portfolio/experience.js'
 import { independent, projectCount } from '../data/catalogue.js'
@@ -61,7 +62,7 @@ function Intro() {
             <h1 id="intro-title" className="type-display">I design for the moments people <em>can’t afford to get wrong.</em></h1>
             <p className="type-large fp-bio">Senior Product Designer &amp; AI-Powered Product Builder with 5+ years of experience leading end-to-end product design, building scalable design systems and turning complex problems into intuitive digital experiences. As a founder, I leverage AI to bring products from concept to deployment.</p>
             <div className="folio-actions">
-              <a className="btn" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="btn" href="#work">Explore my work <span aria-hidden="true"><InlineArrow direction="down" /></span></a>
               <a className="btn btn-quiet" href={PDF} download>Download CV
                 <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" strokeWidth="1.6" aria-hidden="true">
                   <path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5" />
@@ -97,7 +98,7 @@ function Showcase({ feature }) {
           <p className="folio-label">{project.industry} · {role}</p>
           <h3 className="type-h2">{project.name}</h3>
           <p className="type-large">{story}</p>
-          <span className="text-link">View case study ↗</span>
+          <span className="text-link">View case study <InlineArrow direction="up-right" /></span>
         </div>
       </Link>
     </li>
@@ -114,7 +115,7 @@ export default function PortfolioHome({ children }) {
         <ol className="folio-work">
           {features.map(feature => <Showcase key={feature.slug} feature={feature} />)}
         </ol>
-        <Link className="btn btn-quiet" to="/projects">Explore all projects ↗</Link>
+        <Link className="btn btn-quiet" to="/projects">Explore all projects <InlineArrow direction="up-right" /></Link>
       </section>
 
       <Independent />
@@ -163,11 +164,11 @@ export default function PortfolioHome({ children }) {
         <ul>
           {caseStudies.filter(p => !features.some(f => f.slug === p.slug)).map(p => (
             <li key={p.slug}>
-              <Link to={`/projects/${p.slug}`}><span className="type-h3">{p.name}</span><span>{p.industry}</span><span aria-hidden="true">↗</span></Link>
+              <Link to={`/projects/${p.slug}`}><span className="type-h3">{p.name}</span><span>{p.industry}</span><span aria-hidden="true"><InlineArrow direction="up-right" /></span></Link>
             </li>
           ))}
         </ul>
-        <Link className="text-link" to="/projects#more-work">Browse {gallery.length} shorter projects ↗</Link>
+        <Link className="text-link" to="/projects#more-work">Browse {gallery.length} shorter projects <InlineArrow direction="up-right" /></Link>
       </section>
     </>
   )

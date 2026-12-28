@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { caseStudies } from '../data/projects.js'
@@ -37,7 +38,7 @@ export function BackToWork() {
   return <div className="wrap study-return no-print">
     <Link className="study-direction" to={{ pathname: '/projects', search: work?.search }}
       state={work ? { restoreWork: work } : null}>
-      <span aria-hidden="true">←</span> Back to work
+      <span aria-hidden="true"><InlineArrow direction="left" /></span> Back to work
     </Link>
   </div>
 }
@@ -53,17 +54,19 @@ export function ProjectNavigation({ slug, children, site }) {
     <div className="study-directions">
       <Link className="study-direction" to={'/projects/' + previous.slug} state={origin}
         aria-label={'Previous project: ' + previous.name}>
-        <span aria-hidden="true">←</span> Previous project
+        <span aria-hidden="true"><InlineArrow direction="left" /></span> Previous project
       </Link>
       <Link className="study-direction" to="/projects">All work</Link>
       {!children && <Link className="study-direction" to={'/projects/' + next.slug} state={origin}
         aria-label={'Next project: ' + next.name}>
-        Next project <span aria-hidden="true">→</span>
+        Next project <span aria-hidden="true"><InlineArrow /></span>
       </Link>}
     </div>
-    {site && <a className="study-site" href={site.site} rel="noreferrer" target="_blank">
-      {site.name} {site.historicalSite ? 'historical URL (may be unavailable)' : 'website'} ↗
-    </a>}
+    {site?.historicalSite
+      ? <span className="study-site">{site.name} · Historical website (unavailable)</span>
+      : site && <a className="study-site" href={site.site} rel="noreferrer" target="_blank">
+          {site.name} website <InlineArrow direction="up-right" />
+        </a>}
     {children && <Link className="pilot-next" to={'/projects/' + next.slug} state={origin}>
       {children(next)}
     </Link>}

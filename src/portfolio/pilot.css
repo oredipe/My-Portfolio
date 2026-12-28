@@ -206,7 +206,7 @@ body:has(.pilot dialog[open]) { overflow: hidden; }
 .pilot-flow ol { display: flex; align-items: center; margin-top: 20px; }
 .pilot-flow li { flex: 1; font-weight: 550; text-wrap: balance; }
 .pilot-flow li + li { display: flex; gap: 16px; align-items: center; }
-.pilot-flow li + li::before { content: '→'; color: var(--accent); font-size: 1.5rem; }
+.pilot-flow li > .inline-arrow { color: var(--accent); font-size: 1.5rem; }
 .pilot-sites { margin-top: 32px; }
 .pilot-sites div { padding-block: 18px; border-top: var(--pilot-line); display: grid; grid-template-columns: 40% 1fr; gap: 12px; }
 .pilot-sites dd, .pilot small { color: var(--secondary); }
@@ -238,6 +238,6 @@ body:has(.pilot dialog[open]) { overflow: hidden; }
   .pilot-map dl::before, .pilot-map h3::after, .pilot-map dl div::before { display: none; }
   .pilot-pair, .pilot-split, .pilot-career, .pilot-results, .pilot-commercial dl, .pilot-next, .pilot-sites div { grid-template-columns: minmax(0,1fr); }
   .pilot-flow li + li { display: block; }
-  .pilot-flow li + li::before { content: '↓'; display: block; margin-block: 8px; }
+  .pilot-flow li > .inline-arrow { transform: rotate(90deg); display: block; margin-block: 8px; }
   .pilot-results strong { font-size: 4rem; }
 }

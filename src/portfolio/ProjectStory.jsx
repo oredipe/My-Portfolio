@@ -1,3 +1,4 @@
+import { InlineArrow } from '../components/Art.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
@@ -83,7 +84,7 @@ export function Illustration({ slug, image }) {
         frame.current.scrollTo(0, 0)
       }}>
         <Shot k={source} alt={alt} />
-        <span>Enlarge image ↗</span>
+        <span>Enlarge image <InlineArrow direction="up-right" /></span>
       </button>
       <figcaption>{caption}</figcaption>
       <dialog ref={modal} aria-label={alt}>
@@ -184,7 +185,7 @@ export default function ProjectStory({ slug }) {
         {next => <>
           <div>
             <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry || 'Independent product'}</p>
-            <h2 className="type-h2">{next.name} →</h2>
+            <h2 className="type-h2">{next.name} <InlineArrow /></h2>
             <p className="pilot-lead">{next.title || next.description}</p>
           </div>
           <div className="folio-images" aria-hidden="true"><Devices slug={next.slug} /></div>
