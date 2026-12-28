@@ -1,6 +1,6 @@
 import { seniorPeriod } from './experience.js'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
 import sizes from '../imageSizes.json'
 import refills from '../assets/onehealth-refills.png'
@@ -120,6 +120,7 @@ function Exhibit({ name, alt, caption }) {
 function Cover() {
   return (
     <header data-surface="dark">
+      <BackToWork />
       <div className="wrap pilot-hero">
         <div>
           <p className="pilot-tag">Healthtech &nbsp; / &nbsp; Nigeria</p>
@@ -321,9 +322,8 @@ function Closing() {
 
 function NextProject() {
   return (
-    <div className="wrap pilot-end">
-      <Link to="/projects">← All projects</Link>
-      <Link className="pilot-next" to="/projects/casha-business">
+    <ProjectNavigation slug="onehealthng">
+      {() => <>
         <div>
           <p className="pilot-tag">Next project &nbsp; / &nbsp; Fintech</p>
           <h2 className="type-h2">Casha Business ↗</h2>
@@ -338,8 +338,8 @@ function NextProject() {
             ))}
           </div>
         </div>
-      </Link>
-    </div>
+      </>}
+    </ProjectNavigation>
   )
 }
 

@@ -2,6 +2,7 @@ import { founderPeriod } from '../experience.js'
 import { Guide, Decisions, Research, Delivery, Release } from './Chapters.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BackToWork, ProjectNavigation } from '../ProjectNavigation.jsx'
 import { products } from '../../data/catalogue.js'
 import { Destinations } from './Independent.jsx'
 import { useTitle } from '../../useTitle.js'
@@ -37,6 +38,7 @@ function Opening({ slug }) {
   const product = products[slug]
   const tasks = slug === 'doova'
   return <header className={'fp-hero fp-' + slug} data-surface={tasks ? 'dark' : 'light'}>
+    <BackToWork />
     <div className="container fp-split">
       <div>
         <p className="fp-label">Founder &amp; Product Designer · Doova Labs Limited · {founderPeriod}</p>
@@ -157,9 +159,9 @@ export default function Product({ view }) {
     )}
     <Workflow initial={products[view] ? view : 'doova'} />
     {products[view] && <Release product={view} />}
-    <nav className="container fp-links fp-end" aria-label="Independent products">
+    {products[view] ? <ProjectNavigation slug={view} /> : <nav className="container fp-links fp-end" aria-label="Independent products">
       <Link to="/projects#independent">← Independent Products</Link>
       {Object.entries(products).filter(([key]) => key !== view).map(([key, { name }]) => <Link key={key} to={'/projects/' + key}>{name} →</Link>)}
-    </nav>
+    </nav>}
   </article>
 }

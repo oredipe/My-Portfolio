@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import { useTitle } from '../useTitle.js'
@@ -12,6 +12,7 @@ function Opening({ project, study }) {
   const dark = slug === 'naijafxrates' || slug === 'sociall-ai'
   return (
     <header data-surface={dark ? 'dark' : 'light'}>
+      <BackToWork />
       <div className="wrap brief-opening">
         <div className="brief-title">
           <p className="pilot-tag">{industry} &nbsp; / &nbsp; {date}</p>
@@ -69,7 +70,6 @@ export default function ShortStudy({ slug }) {
   const study = shortStudies[slug]
   const index = caseStudies.findIndex(project => project.slug === slug)
   const project = caseStudies[index]
-  const next = caseStudies[(index + 1) % caseStudies.length]
   const blocks = project.sections.flatMap(section => section.blocks)
   useTitle(project.name)
   return (
@@ -83,19 +83,15 @@ export default function ShortStudy({ slug }) {
           ))}
         </div>
       </div>
-      <nav className="wrap pilot-end" aria-label="Project navigation">
-        <div className="study-links">
-          <Link to="/projects">← All work</Link>
-          {project.site && <a href={project.site} rel="noreferrer" target="_blank">{project.name} {project.historicalSite ? 'historical URL (may be unavailable)' : 'website'} ↗</a>}
-        </div>
-        <Link className="pilot-next" to={'/projects/' + next.slug}>
+      <ProjectNavigation slug={slug} site={project.site ? project : null}>
+        {next => <>
           <div>
-            <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry}</p>
+            <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry || 'Independent product'}</p>
             <h2 className="type-h2">{next.name} →</h2>
           </div>
-          <p className="pilot-lead">{next.title}</p>
-        </Link>
-      </nav>
+          <p className="pilot-lead">{next.title || next.description}</p>
+        </>}
+      </ProjectNavigation>
     </article>
   )
 }

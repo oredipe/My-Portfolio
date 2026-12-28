@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
 import Shot from '../components/Shot.jsx'
 import { useTitle } from '../useTitle.js'
@@ -130,6 +130,7 @@ function Viewer({ start, children }) {
 function Cover() {
   return (
     <header className="wrap casha-cover">
+      <BackToWork />
       <div className="casha-title">
         <div>
           <p className="pilot-tag">Fintech &nbsp; / &nbsp; Nigeria &nbsp; / &nbsp; 2026</p>
@@ -286,17 +287,16 @@ function Reflection() {
 
 function NextProject() {
   return (
-    <div className="wrap pilot-end">
-      <Link className="casha-back" to="/projects">← All work</Link>
-      <Link className="pilot-next" to="/projects/iwello">
+    <ProjectNavigation slug="casha-business">
+      {() => <>
         <div>
           <p className="pilot-tag">Next project &nbsp; / &nbsp; Healthtech</p>
           <h2 className="type-h2">iWello →</h2>
           <p className="pilot-lead">From telemedicine appointments to a health subscription for low-income Nigerians.</p>
         </div>
         <div className="folio-images" aria-hidden="true"><Devices slug="iwello" /></div>
-      </Link>
-    </div>
+      </>}
+    </ProjectNavigation>
   )
 }
 

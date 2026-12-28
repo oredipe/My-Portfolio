@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackToWork, ProjectNavigation } from './ProjectNavigation.jsx'
 import Devices from '../components/Devices.jsx'
 import Shot from '../components/Shot.jsx'
 import { useTitle } from '../useTitle.js'
@@ -103,6 +103,7 @@ function Hero({ slug, story }) {
   const health = slug === 'iwello'
   return (
     <header data-surface={health ? 'light' : 'dark'}>
+      <BackToWork />
       <div className="wrap story-hero">
         <div>
           <p className="pilot-tag">{story.category}</p>
@@ -169,7 +170,6 @@ export default function ProjectStory({ slug }) {
   const story = stories[slug]
   const index = caseStudies.findIndex(item => item.slug === slug)
   const project = caseStudies[index]
-  const next = caseStudies[index + 1]
   useTitle(story.name)
   return (
     <article className={'pilot story story-' + slug}>
@@ -180,20 +180,16 @@ export default function ProjectStory({ slug }) {
           {story.chapters.map((chapter, i) => <Chapter key={chapter.id} chapter={chapter} index={i} slug={slug} />)}
         </div>
       </div>
-      <div className="wrap pilot-end">
-        <div className="study-links">
-          <Link to="/projects">← All work</Link>
-          {project.site && <a href={project.site} rel="noreferrer" target="_blank">{project.name} {project.historicalSite ? 'historical URL (may be unavailable)' : 'website'} ↗</a>}
-        </div>
-        <Link className="pilot-next" to={'/projects/' + next.slug}>
+      <ProjectNavigation slug={slug} site={project.site ? project : null}>
+        {next => <>
           <div>
-            <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry}</p>
+            <p className="pilot-tag">Next project &nbsp; / &nbsp; {next.industry || 'Independent product'}</p>
             <h2 className="type-h2">{next.name} →</h2>
-            <p className="pilot-lead">{next.title}</p>
+            <p className="pilot-lead">{next.title || next.description}</p>
           </div>
           <div className="folio-images" aria-hidden="true"><Devices slug={next.slug} /></div>
-        </Link>
-      </div>
+        </>}
+      </ProjectNavigation>
     </article>
   )
 }

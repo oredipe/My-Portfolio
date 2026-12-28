@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import { StudyLink } from './ProjectNavigation.jsx'
 import { products, selected, independent } from '../data/catalogue.js'
 import { gallery, typeOf } from '../data/projects.js'
 import Devices from '../components/Devices.jsx'
@@ -58,12 +59,12 @@ function Study({ study, eager }) {
   const { slug, name, cover, title, platforms, years, industry } = study
   const health = slug === 'onehealthng'
   return <li ref={prepareScreens}>
-    <Link to={'/projects/' + slug} aria-label={'View ' + name + ' case study'}>
+    <StudyLink slug={slug} aria-label={'View ' + name + ' case study'}>
       <Devices slug={slug} eager={eager} fallback={cover} />
       <h3 className="type-h3">{name} <span aria-hidden="true">↗</span></h3>
       <p className="type-large">{title}</p>
       <p className="wp-meta">{platforms.join(', ')}. {industry}, {health ? '2024 – 2026' : years}.</p>
-    </Link>
+    </StudyLink>
     {health && <Inspect original image={{ alt: 'OneHealthNG original refill artwork' }} />}
   </li>
 }

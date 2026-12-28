@@ -63,9 +63,28 @@ function Masthead() {
 }
 
 export default function Layout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
+  const lastWork = useRef(null)
   const lastPath = useRef(pathname)
   useLayoutEffect(() => {
+    // The explicit return link carries the origin. Browser Back reuses the
+    // original Work history key instead, even after a chapter or project change.
+    if (state?.work) lastWork.current = state.work
+    const saved = lastWork.current?.key === key ? lastWork.current : state?.restoreWork
+    if (pathname === '/projects' && saved && lastPath.current !== pathname) {
+      const card = document.querySelector(`.wp a[href="/projects/${CSS.escape(saved.slug)}"]`)
+      if (card) {
+        lastPath.current = pathname
+        card.focus({ preventScroll: true })
+        window.scrollTo({ top: saved.y, behavior: 'instant' })
+        const rect = card.getBoundingClientRect()
+        if (saved.width !== window.innerWidth || rect.bottom <= 80 || rect.top >= window.innerHeight) {
+          card.scrollIntoView({ block: 'center', behavior: 'instant' })
+        }
+        return
+      }
+    }
+    if (lastPath.current === pathname && pathname === '/projects' && !hash) return
     const target = document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView({ behavior: 'instant' })
     else {
@@ -73,7 +92,7 @@ export default function Layout() {
       if (lastPath.current !== pathname) document.getElementById('main').focus({ preventScroll: true })
     }
     lastPath.current = pathname
-  }, [pathname, hash])
+  }, [pathname, hash, key, state])
 
   // Gentle reveal as blocks scroll into view. Runs per page; skipped when people prefer less motion.
   useEffect(() => {
