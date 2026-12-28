@@ -3,7 +3,26 @@
 // before any JavaScript runs. Also writes sitemap.xml.
 import fs from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { build } from 'vite'
 import { SITE_URL, pages } from '../src/seo.js'
+import { seniorEnded } from '../src/portfolio/experience.js'
+
+// Compile the same route components for the build only. Never ship the server bundle.
+const temp = fs.mkdtempSync(path.resolve('.prerender-'))
+const snapshots = new Map()
+try {
+  await build({
+    logLevel: 'warn',
+    build: { ssr: 'scripts/render.jsx', outDir: temp, manifest: false, copyPublicDir: false },
+  })
+  const { render } = await import(pathToFileURL(path.join(temp, 'render.js')))
+  for (const route of ['/', '/projects', '/projects/onehealthng']) {
+    snapshots.set(route, await render(route))
+  }
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true })
+}
 
 const dist = path.resolve('dist')
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -33,12 +52,14 @@ function routeHints(route) {
     if (!chunk || visited.has(chunk) || chunk.isEntry) return
     visited.add(chunk)
     if (!html.includes(chunk.file)) links.add(`<link rel="modulepreload" href="/${chunk.file}" />`)
-    for (const file of chunk.css || []) links.add(`<link rel="preload" as="style" crossorigin href="/${file}" />`)
+    // Static markup needs its route styles before the first paint.
+    const style = snapshots.has(route) ? 'rel="stylesheet"' : 'rel="preload" as="style"'
+    for (const file of chunk.css || []) links.add(`<link ${style} crossorigin href="/${file}" />`)
     for (const key of chunk.imports || []) visit(manifest[key])
   }
   visit(entry)
-  // Match the small device source on mobile. Filtered Work views may have a different first item.
-  const covers = { '/projects/onehealthng': 'onehealth-ops', '/projects/zygomed': 'zygomed-web', '/projects/sociall-ai': 'sociall-web' }
+  // Match the small device source on mobile. React already emits matching responsive preloads for snapshots.
+  const covers = { '/projects/zygomed': 'zygomed-web', '/projects/sociall-ai': 'sociall-web' }
   const cover = covers[route]
   const mobile = cover && assets.find(file => file.startsWith(cover + '-') && file.endsWith('.webp'))
   if (mobile) links.add(`<link rel="preload" as="image" href="/assets/${mobile}" media="(max-width: 520px) and (max-resolution: 2dppx)" />`)
@@ -46,8 +67,9 @@ function routeHints(route) {
 }
 
 // Load the editorial fonts with the opening headings.
-const heroFonts = assets
+const heroFonts = route => assets
   .filter(name => /^(instrument-serif-latin-400-normal|newsreader-latin-wght-normal)-.+\.woff2$/.test(name))
+  .filter(name => !name.startsWith('newsreader-') || route !== '/projects' && route !== '/projects/onehealthng')
   .map(name => `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
 
@@ -65,10 +87,14 @@ for (const [route, m] of Object.entries(routes)) {
     .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${esc(m.title)}`)
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${esc(m.description)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${image}`)
+  if (snapshots.has(route)) {
+    const stamp = `${new Date().getFullYear()}-${seniorEnded}`
+    out = out.replace('<div id="root"></div>', () =>
+      `<div id="root" data-snapshot="${stamp}">${snapshots.get(route)}</div>`)
+  }
   out = out.replace('</head>', routeHints(route) + '\n  </head>')
-  if (route === '/') out = out.replace('</head>', '<link rel="preload" as="image" href="/images/olanrewaju-dark.webp" />\n  </head>')
   if (route === '/' || route === '/projects' || route.startsWith('/projects/')) {
-    out = out.replace('</head>', heroFonts + '\n  </head>')
+    out = out.replace('</head>', heroFonts(route) + '\n  </head>')
   }
   if (route === '/') {
     fs.writeFileSync(path.join(dist, 'index.html'), out)
