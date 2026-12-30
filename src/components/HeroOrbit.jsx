@@ -1,10 +1,10 @@
 import { InlineArrow } from './Art.jsx'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/projects.js'
+import { PDF } from '../data/downloads.js'
 
 // Black home hero: portrait inside an orbit, the statement over the portrait's fade,
 // and every case study named down the edges as a link (desktop only).
-const PDF = `${import.meta.env.BASE_URL}Olanrewaju-Oredipe-Resume.pdf`
 const bySlug = Object.fromEntries(caseStudies.map((c) => [c.slug, c]))
 const left = ['onehealthng', 'casha-business', 'qshelter', 'zygomed']
 const right = ['naijafxrates', 'reelcruit', 'sociall-ai', 'iwello']

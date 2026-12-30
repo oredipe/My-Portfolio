@@ -12,7 +12,7 @@ export default function Resume() {
       <div className="resume-bar no-print">
         <h1 className="page-title">Resume</h1>
         <div className="actions">
-          <a className="btn" href={PDF} download>Download original CV</a>
+          <a className="btn" href={PDF} download>Download recruitment CV</a>
           <button className="btn btn-quiet" onClick={() => window.print()}>Print</button>
         </div>
       </div>
