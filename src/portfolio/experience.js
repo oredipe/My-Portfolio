@@ -2,15 +2,12 @@
 export const reelcruitContribution = 'Owned end-to-end product design as the sole Product Designer, collaborating directly with the Product Manager/Design Director, developers and CEO to deliver candidate, employer and administrative experiences for an AI-powered recruitment platform.'
 export const seniorPeriod = 'January 1, 2026 – December 31, 2026'
 export const founderPeriod = 'September 2026 – Present'
-export const seniorEnded = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00')
 
 export const experience = [
   {
     id: 'senior', company: 'OneHealthNG', role: 'Senior Product Designer', arrangement: 'Remote, full-time',
     dates: [seniorPeriod], slug: 'onehealthng',
-    story: seniorEnded
-      ? 'I led design across the pharmacy, mobile app and PillFinda dashboards. I set standards for the shared system, reviewed a junior designer’s work and shaped priorities with product and engineering.'
-      : 'I lead design across the pharmacy, mobile app and PillFinda dashboards. I set standards for the shared system, review a junior designer’s work and shape priorities with product and engineering.',
+    story: 'I led design across the pharmacy, mobile app and PillFinda dashboards. I set standards for the shared system, reviewed a junior designer’s work and shaped priorities with product and engineering.',
   },
   {
     id: 'contract', company: 'OneHealthNG', role: 'Product Designer', arrangement: 'Remote, contract',

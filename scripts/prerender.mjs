@@ -6,7 +6,6 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { SITE_URL, pages } from '../src/seo.js'
-import { seniorEnded } from '../src/portfolio/experience.js'
 
 // Compile the same route components for the build only. Never ship the server bundle.
 const temp = fs.mkdtempSync(path.resolve('.prerender-'))
@@ -88,7 +87,7 @@ for (const [route, m] of Object.entries(routes)) {
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${esc(m.description)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${image}`)
   if (snapshots.has(route)) {
-    const stamp = `${new Date().getFullYear()}-${seniorEnded}`
+    const stamp = String(new Date().getFullYear())
     out = out.replace('<div id="root"></div>', () =>
       `<div id="root" data-snapshot="${stamp}">${snapshots.get(route)}</div>`)
   }

@@ -63,7 +63,7 @@ function HeroText({ h = 0 }) {
       <h1 className="hero-statement">{headlines[h]}</h1>
       <p className="hero-sub">
         Senior product designer in Lagos. For five years I've designed websites, web apps and mobile apps for healthcare,
-        banking, hiring, property and retail, for teams in Nigeria and Canada. I lead design at OneHealthNG.
+        banking, hiring, property and retail, for teams in Nigeria and Canada. My work includes design leadership at OneHealthNG.
       </p>
       <div className="actions">
         <Link className="btn" to="/projects">See the work</Link>

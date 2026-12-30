@@ -50,8 +50,8 @@ export default function About() {
           </p>
           <p>
             I studied computer engineering at the University of Lagos, which is why I like working close to engineers and can
-            build in Webflow and HTML/CSS when a project needs it. Since January 2026 I've led design at OneHealthNG, where I
-            run the design system and mentor a junior designer.
+            build in Webflow and HTML/CSS when a project needs it. At OneHealthNG, my responsibilities included
+            leading design, managing the design system and mentoring a junior designer.
           </p>
           <div className="actions">
             <Link className="btn" to="/projects">See the work</Link>

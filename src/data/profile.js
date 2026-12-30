@@ -1,16 +1,15 @@
-import { experience, founderPeriod, reelcruitContribution, seniorEnded } from '../portfolio/experience.js'
+import { experience, founderPeriod, reelcruitContribution } from '../portfolio/experience.js'
 export { profile } from './contact.js'
 
 // Share the dates and roles with About, but keep the detailed evidence here.
-const during = (present, past) => seniorEnded ? past : present
 const responsibilities = {
   senior: [
     'Promoted from Product Designer to Senior Product Designer in January 2026.',
     'Led design initiatives across OneHealthNG’s product ecosystem, including the website redesign, mobile app modernisation and improvements to online pharmacy and prescription refill journeys.',
-    during('Lead', 'Led') + ' design for auto-refill and weight-loss programmes from product planning to engineering handoff, connecting prescription requests, orders and recurring deliveries.',
+    'Led design for auto-refill and weight-loss programmes from product planning to engineering handoff, connecting prescription requests, orders and recurring deliveries.',
     'Built and scaled a centralised design system for web and mobile. Standardised colour, typography and reusable Untitled UI components to speed up handoff.',
-    during('Design', 'Designed') + ' PillFinda’s web dashboards and ' + during('supervise', 'supervised') + ' a junior designer on the mobile app through design reviews, component standards and feedback.',
-    during('Partner', 'Partnered') + ' with product and engineering leads to shape the roadmap, prioritise features and resolve implementation questions.',
+    'Designed PillFinda’s web dashboards and supervised a junior designer on the mobile app through design reviews, component standards and feedback.',
+    'Partnered with product and engineering leads to shape the roadmap, prioritise features and resolve implementation questions.',
   ],
   contract: [
     'Designed investor materials during a period when OneHealthNG raised approximately $100,000 and reported about ₦1 billion in company revenue.',

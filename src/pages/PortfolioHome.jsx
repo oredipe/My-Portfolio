@@ -1,6 +1,5 @@
 import { InlineArrow } from '../components/Art.jsx'
 import { Independent } from '../portfolio/founders/Independent.jsx'
-import { seniorEnded } from '../portfolio/experience.js'
 import { independent, projectCount } from '../data/catalogue.js'
 import { Link } from 'react-router-dom'
 import Ribbon from '../brand/Ribbon.jsx'
@@ -14,7 +13,7 @@ const features = [
   {
     slug: 'onehealthng',
     role: 'Senior Product Designer',
-    story: (seniorEnded ? 'I led' : 'I lead') + ' design across the online pharmacy, mobile app and procurement dashboards. A shared design system connects the patient experience with the tools pharmacy teams use every day.',
+    story: 'I led design across the online pharmacy, mobile app and procurement dashboards. A shared design system connects the patient experience with the tools pharmacy teams use every day.',
     alt: 'OneHealthNG pharmacy operations dashboard and mobile prescription refills',
   },
   {

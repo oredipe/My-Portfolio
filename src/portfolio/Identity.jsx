@@ -1,7 +1,7 @@
 import { InlineArrow } from '../components/Art.jsx'
 import { Link } from 'react-router-dom'
 import { Seal } from '../brand/Owl.jsx'
-import { experience, founderPeriod, seniorEnded } from './experience.js'
+import { experience, founderPeriod } from './experience.js'
 import { quotes } from '../data/testimonials.js'
 import { useTitle } from '../useTitle.js'
 import IndependentPair from './IndependentPair.jsx'
@@ -21,9 +21,7 @@ function Experience() {
     <ol className="bio-jobs">
       {experience.map(({ company, role, dates, arrangement, story, slug }) => (
         <li key={company + role}>
-          <div>{dates.map(period => <p key={period} className="bio-date">
-            {slug === 'onehealthng' && !seniorEnded ? <>January 1, 2026 <span>Ends December 31, 2026</span></> : period}
-          </p>)}
+          <div>{dates.map(period => <p key={period} className="bio-date">{period}</p>)}
           </div>
           <div><h3 className="type-h3">{company}</h3><p>{role}</p><small>{arrangement}</small></div>
           <div><p>{story}</p>{slug && <Link to={'/projects/' + slug}>Explore {company} <InlineArrow /></Link>}</div>
